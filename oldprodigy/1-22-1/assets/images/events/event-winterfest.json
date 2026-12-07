@@ -210,7 +210,7 @@
 		}
 	},
 	"meta": {
-		"app": "Gemini",
+		"app": "http://www.codeandweb.com/texturepacker",
 		"version": "1.0",
 		"image": "event-winterfest.png",
 		"format": "RGBA8888",
