@@ -52,3 +52,5 @@ body:
           required: true
         - label: I agree to be patient when you need some time to fix this bug or other bugs.
           required: true
+        - label: I agree not to cause drama.
+          required: true
