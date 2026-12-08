@@ -39,6 +39,8 @@ Original Prodigy Makers: Rohan Mahimker/Alexander Peters
 
 Yapin Server: https://yapin.gg/invite/Kx9dNfrYtS
 
+Stoat Server: https://stt.gg/jjeEhBzv
+
 Echo Server: https://chat-echo.com/ultrathyme-studios
 
 Discord Server: https://discord.gg/5GVRVhydXE
