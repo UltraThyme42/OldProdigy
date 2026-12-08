@@ -56,3 +56,5 @@ body:
           required: true
         - label: By checking this box, I confirm that I'm asking for something for only my site (https://ultrathyme42.github.io/OldProdigy).
           required: true
+        - label: By checking this box, I confirm that I'm not causing any drama.
+          required: true
