@@ -1,4 +1,4 @@
-# CRYBABY ULTRA
+# Contents
 - [Credits](#credits)
 - [Old Prodigy info](#Old-Prodigy)
 - [Old Prodigy Versions](#Versions)
