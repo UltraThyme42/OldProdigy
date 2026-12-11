@@ -112,12 +112,12 @@
 			"sourceSize": { "w": 86, "h": 99 },
 			"pivot": { "x": 0.5, "y": 0.5 }
 		},
-		"event-sign-15": {
-			"frame": { "x": 2, "y": 805, "w": 75, "h": 97 },
+		"present": {
+			"frame": { "x": 17, "y": 824, "w": 46, "h": 54 },
 			"rotated": false,
-			"trimmed": true,
-			"spriteSourceSize": { "x": 11, "y": 2, "w": 75, "h": 97 },
-			"sourceSize": { "w": 86, "h": 99 },
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 46, "h": 54 },
+			"sourceSize": { "w": 46, "h": 54 },
 			"pivot": { "x": 0.5, "y": 0.5 }
 		},
 		"event-sign-16": {
