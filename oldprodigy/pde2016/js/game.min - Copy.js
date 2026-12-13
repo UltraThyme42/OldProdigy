@@ -54491,7 +54491,7 @@ TechZone.STORE = {
 	s: 6,
 	d: 1
 }], TechZone.DATA = {
-	ID: 3,
+	ID: 9,
 	tag: "TechZone",
 	zoneName: "zone-tech",
 	atlas: "zone-tech",
@@ -54685,6 +54685,10 @@ TechZone.STORE = {
 			type: "pet",
 			ID: 56,
 			N: 3
+		}],
+		reward: [{
+			type: "gold",
+			N: 250
 		}]
 	}, {
 		coords: [225, 60],
@@ -54765,11 +54769,15 @@ TechZone.STORE = {
 		req: [{
 			type: "boss",
 			N: 1
+		}],
+		reward: [{
+			type: "gold",
+			N: 250
 		}]
 	}, {
 		coords: [335, 110],
 		name: "The Birds",
-		desc: "Cumulo needs you to go defeat birds, 'cause they're messin' up the place!",
+		desc: "M. Stache needs you to go defeat birds, 'cause they're messin' up the place!",
 		start: [14, 20, 21],
 		during: [],
 		complete: [0],
@@ -54796,7 +54804,7 @@ TechZone.STORE = {
 	}, {
 		coords: [335, 190],
 		name: "Bird is the Word",
-		desc: "According to Cumulo, squawks are the worst. Go defeat them!",
+		desc: "According to M. Stache, squawks are the worst. Go defeat them!",
 		start: [22],
 		during: [],
 		complete: [0],
@@ -54838,6 +54846,10 @@ TechZone.STORE = {
 			type: "pet",
 			ID: 42,
 			N: 1
+		}],
+		reward: [{
+			type: "gold",
+			N: 250
 		}]
 	}, {
 		coords: [335, 300],
@@ -54946,6 +54958,10 @@ TechZone.STORE = {
 			type: "pet",
 			ID: 21,
 			N: 1
+		}],
+		reward: [{
+			type: "gold",
+			N: 250
 		}]
 	}, {
 		coords: [0, 225],
@@ -55032,6 +55048,10 @@ TechZone.STORE = {
 		req: [{
 			type: "boss",
 			N: 1
+		}],
+		reward: [{
+			type: "gold",
+			N: 1500
 		}]
 	}]
 };
