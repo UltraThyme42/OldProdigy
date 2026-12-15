@@ -3473,4 +3473,22 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":200,"h":80},
 	"sourceSize": {"w":200,"h":80},
 	"pivot": {"x":0.5,"y":0.5}
+},
+"sound-on":
+{
+	"frame": {"x":593,"y":294,"w":70,"h":70},
+	"rotated": false,
+	"trimmed": true,
+	"spriteSourceSize": {"x":5,"y":5,"w":70,"h":70},
+	"sourceSize": {"w":80,"h":80},
+	"pivot": {"x":0.5,"y":0.5}
+},
+"sound-off":
+{
+	"frame": {"x":666,"y":289,"w":80,"h":80},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":80,"h":80},
+	"sourceSize": {"w":80,"h":80},
+	"pivot": {"x":0.5,"y":0.5}
 }}}
