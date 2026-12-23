@@ -548,6 +548,41 @@ FirebaseCore.resetCloudDedupe = function () {
 	};
 })();
 
+(function () {
+	if (typeof Prodigy === "undefined" || !Prodigy.Container) return;
+
+	var guardListArg = function (fn) {
+		if (typeof fn !== "function") return fn;
+		return function (data) {
+			if (!data) {
+				data = [];
+			} else if (Array.isArray(data)) {
+				// ok
+			} else if (typeof data === "object") {
+				if (!Array.isArray(data.wizards)) data.wizards = [];
+				if (!Array.isArray(data.leaderboard)) data.leaderboard = [];
+			}
+			return fn.call(this, data);
+		};
+	};
+
+	if (Prodigy.Container.ArenaLeaderboard && Prodigy.Container.ArenaLeaderboard.prototype) {
+		var lbProto = Prodigy.Container.ArenaLeaderboard.prototype;
+		if (typeof lbProto.loadWizardsComplete === "function" && !lbProto.__arenaGuard) {
+			lbProto.loadWizardsComplete = guardListArg(lbProto.loadWizardsComplete);
+			lbProto.__arenaGuard = true;
+		}
+	}
+
+	if (Prodigy.Container.Arena && Prodigy.Container.Arena.prototype) {
+		var arenaProto = Prodigy.Container.Arena.prototype;
+		if (typeof arenaProto.loadWizardsComplete === "function" && !arenaProto.__arenaGuard) {
+			arenaProto.loadWizardsComplete = guardListArg(arenaProto.loadWizardsComplete);
+			arenaProto.__arenaGuard = true;
+		}
+	}
+})();
+
 FirebaseCore._sigOf = function (obj, ignore) {
 	var sig = {};
 	for (var k in obj) {
