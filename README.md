@@ -37,13 +37,15 @@ Original Prodigy Makers: Rohan Mahimker/Alexander Peters
    
 # Old Prodigy
 
-Yapin Server: https://yapin.gg/invite/Kx9dNfrYtS
+Yapin Server: https://yapin.gg/invite/ultrathyme
 
 Stoat Server: https://stt.gg/jjeEhBzv
 
 Echo Server: https://chat-echo.com/ultrathyme-studios
 
 Discord Server: https://discord.gg/5GVRVhydXE
+
+SS/RA (Sable Space/Room Address): #ultrathyme:matrix.org
 
 Old Prodigy is for historical purposes.
 
