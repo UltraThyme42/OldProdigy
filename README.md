@@ -47,6 +47,8 @@ Discord Server: https://discord.gg/5GVRVhydXE
 
 SS/RA (Sable Space/Room Address): #ultrathyme:matrix.org
 
+Subreddit: https://www.reddit.com/r/OldProdigy/
+
 Old Prodigy is for historical purposes.
 
 Craftersshaft was the first coder to restore Old Prodigy (1.30.0). Unfortunately, it turned into a broken version of 1.30.0 (Prodigy Reborn 1.0 Version 1.30.R).
