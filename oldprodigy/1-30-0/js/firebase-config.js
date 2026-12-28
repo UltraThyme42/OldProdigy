@@ -10,7 +10,7 @@
 // Smart relay resolution: try classidigy.xdijd.fyi first; if it's not working, fall back to the Render relay.
 (function () {
 	var primary = "https://classidigy.xdijd.fyi/";
-	var fallback = "https://old-prodigy-relay.onrender.com/";
+	var fallback = "https://pde2016.onrender.com/";
 	var local = "http://127.0.0.1:3100/";
 
 	if (window.location.search.indexOf("relay=") >= 0) {
@@ -44,10 +44,10 @@
 })();
 
 window.FIREBASE_CONFIG = {
-	apiKey: "AIzaSyCA3M-GSB9nVajwQpoSOga_aQHclwk_Ng8",
-	authDomain: "classdigy.firebaseapp.com",
-	projectId: "classdigy",
-	storageBucket: "classdigy.firebasestorage.app",
-	messagingSenderId: "30943947736",
-	appId: "1:30943947736:web:384f814f08d71830bee0ad"
+	apiKey: "AIzaSyAck1pPZiPSkXGB_9AnfM4p4-5VZFtlkPE",
+	authDomain: "tytochan-9a2dd.firebaseapp.com",
+	projectId: "tytochan-9a2dd",
+	storageBucket: "tytochan-9a2dd.firebasestorage.app",
+	messagingSenderId: "232902880536",
+	appId: "1:232902880536:web:d7b3df3a49a5982974026d"
 };
