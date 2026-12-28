@@ -50,7 +50,7 @@ FirebaseCore.RESERVED_USERNAMES = {
 	admin: 1, administrator: 1, moderator: 1, mod: 1, staff: 1, prodigy: 1,
 	"prodigy game": 1, classdigy: 1, support: 1, help: 1, official: 1, owner: 1,
 	root: 1, system: 1, "game master": 1, gm: 1, teacher: 1, principal: 1,
-	"old prodigy": 1, entrap: 1, "null": 1, undefined: 1
+	"old prodigy": 1, Entrapta_the_prod: 1, "null": 1, undefined: 1
 };
 
 FirebaseCore.normalizeUsername = function (name) {
@@ -546,6 +546,113 @@ FirebaseCore.resetCloudDedupe = function () {
 		inputEl.onkeydown = handler;
 		if (inputEl.addEventListener) inputEl.addEventListener("keydown", handler, true);
 	};
+})();
+
+(function () {
+	if (typeof Prodigy === "undefined" || !Prodigy.Menu || !Prodigy.Menu.Card) return;
+	var cardProto = Prodigy.Menu.Card.prototype;
+	if (typeof cardProto.setupStranger !== "function" || cardProto.__setupStrangerPatched) return;
+
+	var origSetupStranger = cardProto.setupStranger;
+	cardProto.setupStranger = function (e, t, i) {
+		var entry = e || this.data || this.player || {};
+		if (typeof entry !== "object") entry = {};
+		if (!entry.data || typeof entry.data !== "object") entry.data = {};
+		if (!entry.appearance || typeof entry.appearance !== "object") entry.appearance = entry.data.appearance || {};
+		if (!entry.equipment || typeof entry.equipment !== "object") entry.equipment = entry.data.equipment || {};
+		if (!entry.userID && entry.uid) entry.userID = entry.uid;
+		if (!entry.userID && entry.id) entry.userID = entry.id;
+		try {
+			return origSetupStranger.call(this, entry, t, i);
+		} catch (err) {
+			if (err && err.name === "ReferenceError") {
+				console.log("setupStranger fallback triggered for entry:", entry, err);
+				return;
+			}
+			throw err;
+		}
+	};
+	cardProto.__setupStrangerPatched = !0;
+})();
+
+(function () {
+	if (typeof Prodigy === "undefined" || !Prodigy.Container) return;
+
+	var extractList = function (payload) {
+		if (Array.isArray(payload)) return payload;
+		if (!payload || typeof payload !== "object") return null;
+		if (Array.isArray(payload.player_list)) return payload.player_list;
+		if (Array.isArray(payload.leaderboard)) return payload.leaderboard;
+		if (Array.isArray(payload.wizards)) return payload.wizards;
+		return null;
+	};
+
+	var normalizeEntry = function (item, idx) {
+		var entry = item && typeof item === "object" ? item : {};
+		if (!entry.data || typeof entry.data !== "object") entry.data = {};
+		if (!entry.appearance || typeof entry.appearance !== "object") entry.appearance = entry.data.appearance || {};
+		if (!entry.equipment || typeof entry.equipment !== "object") entry.equipment = entry.data.equipment || {};
+		if (!entry.userID && entry.uid) entry.userID = entry.uid;
+		if (!entry.username) {
+			entry.username = (entry.appearance && entry.appearance.name) || entry.name || "???";
+		}
+		if (typeof entry.place !== "number") entry.place = idx + 1;
+		return entry;
+	};
+
+	var wrapLeaderboardComplete = function (fn) {
+		if (typeof fn !== "function") return fn;
+		return function (arg1, arg2, arg3) {
+			var ok, payload;
+
+			if (typeof arg2 === "string" || (arg3 && typeof arg3.status === "number")) {
+				payload = arg1;
+				ok = arg2 !== "error" && !!payload;
+			} else {
+				ok = !!arg1;
+				payload = arg2;
+			}
+
+			var list = extractList(payload);
+			if (!ok || !Array.isArray(list)) {
+				return fn.call(this, !1, null);
+			}
+
+			var normalizedList = [];
+			for (var i = 0; i < list.length; i++) {
+				normalizedList.push(normalizeEntry(list[i], i));
+			}
+
+			if (!normalizedList.length) {
+				if (this.list && this.list.error) {
+					this.list.error.visible = !0;
+					this.list.error.setText("No players on the leaderboard yet.");
+				}
+				if (this.list && this.list.chars) this.list.chars.visible = !1;
+				if (this.list && this.list.bar) this.list.bar.visible = !1;
+				this.leaders = [];
+				return;
+			}
+
+			var normalized = {
+				player_position: (payload && typeof payload.player_position === "number") ? payload.player_position : 0,
+				player_list: normalizedList
+			};
+
+			return fn.call(this, !0, normalized);
+		};
+	};
+
+	var targets = [Prodigy.Container.ArenaLeaderboard, Prodigy.Container.Arena];
+	for (var i = 0; i < targets.length; i++) {
+		var ctor = targets[i];
+		if (!ctor || !ctor.prototype) continue;
+		var proto = ctor.prototype;
+		if (typeof proto.loadWizardsComplete === "function" && !proto.__arenaGuard) {
+			proto.loadWizardsComplete = wrapLeaderboardComplete(proto.loadWizardsComplete);
+			proto.__arenaGuard = !0;
+		}
+	}
 })();
 
 FirebaseCore._sigOf = function (obj, ignore) {
