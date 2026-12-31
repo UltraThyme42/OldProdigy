@@ -45,7 +45,7 @@ Echo Server: https://chat-echo.com/ultrathyme-studios
 
 Discord Server: https://discord.gg/5GVRVhydXE
 
-SS/RA (Sable Space/Room Address): #ultrathyme:matrix.org
+Sable Space/Room: https://matrix.to/#/#ultrathyme:matrix.org
 
 Subreddit: https://www.reddit.com/r/OldProdigy/
 
