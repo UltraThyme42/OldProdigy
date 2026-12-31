@@ -9,7 +9,7 @@
 // For local development, swap in the local URL instead.
 // Smart relay resolution: try classidigy.xdijd.fyi first; if it's not working, fall back to the Render relay.
 (function () {
-	var primary = "https://oldprodigyforrender.onrender.com/";
+	var primary = "https://classidigy.xdijd.fyi/";
 	var fallback = "https://pde2016.onrender.com/";
 	var local = "http://127.0.0.1:3100/";
 
