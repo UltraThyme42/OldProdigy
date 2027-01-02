@@ -4,7 +4,7 @@
 <head>
     <title>Prodigy Definitive Edition</title>
     <meta charset="UTF-8" />
-    <meta name="description" content="The legendary math game Prodigy is now legendary again, and no longer a math game!"/>
+    <meta name="description" content="Old Prodigy is back and better than ever! Click/tap now and try the definitive Old Prodigy experience!"/>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
     <link rel="icon" type="image/png" href="https://web.archive.org/web/20150910093225im_/https://www.prodigygame.com/Includes/Images/favicon.gif">
@@ -20,7 +20,7 @@
         
         body {
             margin: 0;
-            background-color: #55B9A7;
+            background-color: #627CDE;
             height: 100%;
             padding: 0 !important;
         }
@@ -136,7 +136,7 @@
         #first-loading-screen {
             height: 100%;
             width: 100%;
-            background-color: #55B9A7;
+            background-color: #627CDE;
         }
         
         .alert {
@@ -319,7 +319,7 @@
     </div>
     <div id="age-gate" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:1000;padding:5px 16px;border-radius:10px;background:rgba(10,8,20,.78);white-space:nowrap;font:13px/1.8 'BrianneTod',BrianneTod;color:#fff;text-shadow:0 1px 2px #000;box-sizing:border-box;">
         <input type="checkbox" id="agree13" style="vertical-align:middle;margin-right:8px;width:16px;height:16px;accent-color:#f8981d;cursor:pointer;">
-        <label for="agree13" style="cursor:pointer;">I am 13 or older and agree to the <a href="terms.html" target="_blank" rel="noopener" style="color:#f8b84d;text-decoration:none;">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener" style="color:#f8b84d;text-decoration:none;">Privacy Policy</a>.</label>
+        <label for="agree13" style="cursor:pointer;">I am 13 or older and agree to the <a href="rules.html" target="_blank" rel="noopener" style="color:#f8b84d;text-decoration:none;">Game Rules</a>.</label>
     </div>
     <script>
         // Show the legal bar + 13+ checkbox only on the login/online screens, never during gameplay.
@@ -340,6 +340,8 @@
             if (ag) ag.style.display = (onLogin && online) ? 'block' : 'none';
         }, 400);
     </script>
+	<script src="./edu/question-interface/js/question.min.js"></script>
+	<script src="./edu/controls/js/controls.min.js"></script>
     <script src="./js/phaser.min.js"></script>
     <!-- QI stub: the battle code calls the retail math-question widget; this
          answers it instantly so attacks don't abort mid-battle. -->
@@ -348,6 +350,7 @@
     <script src="./js/easystar-0.2.0.min.js"></script>
     <script src="./js/mod-handler.js"></script>
     <script src="./js/socket.io-1.3.5.js"></script>
+    <script src="./js/konami-code.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>

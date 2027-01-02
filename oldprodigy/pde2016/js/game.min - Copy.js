@@ -5,7 +5,7 @@ function Device() {}
 function ApiClient(e, t) {
 	function i(e, t) {
 		var i = g[e];
-		t.root = i + y, t.url.leaderboard = i + m, t.url.account = i + f, t.url.multiplayer = u[e], t.url.messages = i + b, t.url.matchmaking = i + v;
+		t.root = i + y, t.url.leaderboard = i + m, t.url.account = i + f, t.url.multiplayer = u[e], t.url.messages = i + b, t.url.matchmaking = i + v, t.url.mailer = i + x, t.url.friend = i + w;
 		if (window.PRODIGY_RELAY_URL) {
 			var R = window.PRODIGY_RELAY_URL;
 			t.root = R;
@@ -84,6 +84,7 @@ function ApiClient(e, t) {
 		m = "leaderboard-api/",
 		f = "account-api/",
 		b = "message-api/",
+	    w = "friend-api/",
 		v = "matchmaking-api/";
 	switch (window.location.host) {
 	case "dev.prodigygame.org":
@@ -408,6 +409,100 @@ function ApiClient(e, t) {
 			}, t, "quitMatchmaking"), !0
 		}
 		return !1
+	}, this.getFriendList = function(e) {
+		var t = o(e, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "getFriendList");
+		if (t) {
+			var i = {
+					token: l.uniqueKey,
+					offset: 0,
+					limit: 0
+				},
+				s = c.url.friend + "v1/friend/" + l.userID;
+			return a("get", s, i, t, "getFriendList"), !0
+		}
+		return !1
+	}, this.getTotalFriendRequests = function(e) {
+		var t = o(e, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "getTotalFriendRequests");
+		if (t) {
+			var i = {
+					token: l.uniqueKey
+				},
+				s = c.url.friend + "v1/friend/" + l.userID + "/countFriendRequest";
+			return a("get", s, i, t, "getTotalFriendRequests"), !0
+		}
+		return !1
+	}, this.getFriendRequestList = function(e, t, i) {
+		var s = o(i, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "getFriendRequestList");
+		if (s) {
+			var r = {
+					token: l.uniqueKey,
+					offset: e,
+					limit: t
+				},
+				n = c.url.friend + "v1/friend/" + l.userID + "/request";
+			return a("get", n, r, s, "getFriendRequestList"), !0
+		}
+		return !1
+	}, this.sendFriendRequest = function(e, t) {
+		var i = o(t, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "sendFriendRequest");
+		if (i) {
+			var s = {
+					token: l.uniqueKey
+				},
+				r = c.url.friend + "v1/friend/" + l.userID + "/add/" + e;
+			return a("post", r, s, i, "sendFriendRequest"), !0
+		}
+		return !1
+	}, this.cancelFriendRequest = function(e, t) {
+		var i = o(t, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "cancelFriendRequest");
+		if (i) {
+			var s = {
+					token: l.uniqueKey
+				},
+				r = c.url.friend + "v1/friend/" + l.userID + "/cancel/" + e;
+			return a("delete", r, s, i, "cancelFriendRequest"), !0
+		}
+		return !1
+	}, this.acceptFriendRequest = function(e, t) {
+		var i = o(t, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "acceptFriendRequest");
+		if (i) {
+			var s = {
+					token: l.uniqueKey
+				},
+				r = c.url.friend + "v1/friend/" + l.userID + "/accept/" + e;
+			return a("post", r, s, i, "acceptFriendRequest"), !0
+		}
+		return !1
+	}, this.rejectFriendRequest = function(e, t) {
+		var i = o(t, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "rejectFriendRequest");
+		if (i) {
+			var s = {
+					token: l.uniqueKey
+				},
+				r = c.url.friend + "v1/friend/" + l.userID + "/reject/" + e;
+			return a("delete", r, s, i, "rejectFriendRequest"), !0
+		}
+		return !1
+	}, this.removeFriend = function(e, t) {
+		var i = o(t, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "removeFriend");
+		if (i) {
+			var s = {
+					token: l.uniqueKey
+				},
+				r = c.url.friend + "v1/friend/" + l.userID + "/remove/" + e;
+			return a("delete", r, s, i, "removeFriend"), !0
+		}
+		return !1
+	}, this.getFriendshipStatus = function(e, t) {
+		var i = o(t, ["200", "400", "401", "404", "406", "409", "423", "500", "503"], "getFriendshipStatus");
+		if (i) {
+			var s = {
+					token: l.uniqueKey
+				},
+				r = c.url.friend + "v1/friend/" + l.userID + "/status/" + e;
+			return a("get", r, s, i, "getFriendshipStatus"), !0
+		}
+		return !1
 	}, this.log = function (e, t, i) {
 		var a = ["debug", "info", "notice", "warning", "error", "critical", "alert", "emergency"];
 		return e = e.toLowerCase(), a.indexOf(e) >= 0 ? (i.message && (i.attr_message = i.message), i.message = t, r("/log/" + e, i, {
@@ -429,7 +524,7 @@ function ApiClient(e, t) {
 }
 var GameConstants = GameConstants || function() {
 	var e = {};
-	if (e["GameConstants.Build.VERSION"] = "1.50.0 Mode",
+	if (e["GameConstants.Build.VERSION"] = "1.30.0 Mode",
 	e["GameConstants.Build.ADD_BOTS"] = !0,
 	e["GameConstants.Build.LODASH_VERSION"] = "4.13.1",
 	e["GameConstants.Build.DEBUG"] = !0,
@@ -441,7 +536,7 @@ var GameConstants = GameConstants || function() {
 	e["GameConstants.Build.QUEST"] = [],
 	e["GameConstants.Build.ITEM_TYPE"] = [],
 	e["GameConstants.Build.KILL_GORE"] = !1,
-	e["GameConstants.Build.EASY_MODE"] = !0,
+	e["GameConstants.Build.EASY_MODE"] = !1,
 	e["GameConstants.Build.MEMBERSHIP"] = !0,
 	e["GameConstants.Tower.MAX_FREE_MEMBER_FLOOR"] = 10,
 	e["GameConstants.Debug.DISABLE_DAILY_BONUS"] = !0,
@@ -599,12 +694,68 @@ Prodigy.extends = function (e, t, i) {
 			t.splice(i, 1);
 			break
 		}
+}, Util.getDate = function () {
+	var e = new Date,
+		t = e.getDate(),
+		i = e.getMonth() + 1,
+		a = e.getFullYear();
+	return 10 > t && (t = "0" + t), 10 > i && (i = "0" + i), i + "" + t + a
+}, Util.DEBUG_DAY_LENGTH = 864e5, Util.getDateId = function () {
+	return GameConstants.get("GameConstants.Build.DEBUG") ? Math.floor((new Date).getTime() / Util.DEBUG_DAY_LENGTH) : Math.floor((new Date).getTime() / 864e5)
+}, Util.isDateToday = function (e) {
+	var t = new Date;
+	return e.getUTCDate() == t.getUTCDate() && e.getUTCMonth() == t.getUTCMonth() && e.getUTCFullYear() == t.getUTCFullYear()
+}, Util.elapsedTimeInHours = function (e, t) {
+	return (t - e) / 36e5
 }, Util.processTime = function (e) {
 	if (0 >= e) return "00:00";
 	var t = Math.floor(e / 36e5),
 		i = Math.floor((e - 36e5 * t) / 6e4),
 		a = Math.floor((e - 36e5 * t - 6e4 * i) / 1e3);
 	return 0 === t ? t = "00" : 10 > t && (t = "0" + t), 0 === i ? i = "00" : 10 > i && (i = "0" + i), 0 === a ? a = "00" : 10 > a && (a = "0" + a), "00" === t ? i + ":" + a : 24 > t ? t + ":" + i + ":" + a : Math.floor(t / 24) + " days"
+}, Prodigy.Events = {}, Prodigy.Events.VictoryManager = {
+	SHOW_DROPS: "Prodigy.Events.VictoryManager.SHOW_DROPS",
+	COMPLETE: "Prodigy.Events.VictoryManager.COMPLETE"
+}, Prodigy.Events.Screen = {
+	ADD_CHILD: "Prodigy.Events.Screen.ADD_CHILD",
+	GET_LAYER: "Prodigy.Events.Screen.GET_LAYER"
+}, Prodigy.Events.FlyingMemberStars = {
+	DONE: "Prodigy.Events.FlyingMemberStars.DONE"
+}, Prodigy.Events.FlyingStars = {
+	DONE: "Prodigy.Events.FlyingStars.DONE"
+}, Prodigy.Events.Battle = {
+	GET_IS_RUNNING: "Prodigy.Events.Battle.GET_IS_RUNNING",
+	POPUP_CLOSED: "Prodigy.Events.Battle.POPUP_CLOSED",
+	END_BATTLE: "Prodigy.Events.Battle.END_BATTLE",
+	APPLY_SLOT_BONUS: "Prodigy.Events.Battle.APPLY_SLOT_BONUS"
+}, Prodigy.Events.Creature = {
+	ANIMATION_DONE: "Prodigy.Events.Creature.ANIMATION_DONE",
+	LEVEL_UP: "Prodigy.Events.Creature.LEVEL_UP",
+	STARS_ADDED: "Prodigy.Events.Creature.STARS_ADDED"
+}, Prodigy.Events.Chest = {
+	SHOW_MEMBER_STARS: "Prodigy.Events.Chest.SHOW_MEMBER_STARS"
+}, Prodigy.Events.NetworkHandlers = {}, Prodigy.Events.NetworkHandlers.SETUP = "Prodigy.Events.NetworkHandlers.SETUP", Prodigy.Events.HUD = {}, Prodigy.Events.HUD.OPEN_CHAT = "Prodigy.Events.HUD.OPEN_CHAT", Prodigy.Events.HUD.CLOSE_CHAT = "Prodigy.Events.HUD.CLOSE_CHAT", Prodigy.Events.HUD.SET_CLICKED_WORLD_MAP = "Prodigy.Events.HUD.SET_CLICKED_WORLD_MAP", Prodigy.Events.Mailer = {}, Prodigy.Events.Mailer.GET_TOTAL_MAIL = "Prodigy.Events.Mailer.GET_TOTAL_MAIL", Prodigy.Events.Mailer.GET_ALL_MAIL = "Prodigy.Events.Mailer.GET_ALL_MAIL", Prodigy.Events.Mailer.MARK_AS_READ = "Prodigy.Events.Mailer.MARK_AS_READ", Prodigy.Events.Mailer.DELETE_MAIL = "Prodigy.Events.Mailer.DELETE_MAIL", Prodigy.Events.Mailer.DELETE_MAIL_SUCCESSFUL = "Prodigy.Events.Mailer.DELETE_MAIL_SUCCESSFUL", Prodigy.Events.Mailer.UPDATE_MAIL_COUNTERS = "Prodigy.Events.Mailer.UPDATE_MAIL_COUNTERS", Prodigy.Events.Mailer.SHOW_INDICATOR = "Prodigy.Events.Mailer.SHOW_INDICATOR", Prodigy.Events.Survey = {}, Prodigy.Events.Survey.ON_GET_DATA_COMPLETE = "Prodigy.Events.Survey.ON_GET_DATA_COMPLETE", Prodigy.Events.GameObj = {}, Prodigy.Events.GameObj.UPDATE = "Prodigy.Events.GameObj.UPDATE", Prodigy.Events.Loading = {}, Prodigy.Events.Loading.WORKER_LOAD_COMPLETE = "Prodigy.Events.Loading.WORKER_LOAD_COMPLETE", Prodigy.Events.House = {}, Prodigy.Events.House.CLICKED_HOUSE_ICON = "Prodigy.Events.House.CLICKED_HOUSE_ICON", Prodigy.Events.Debug = {}, Prodigy.Events.Debug.AUTO_CLICK = "Prodigy.Events.Debug.AUTO_CLICK", Prodigy.Events.FriendsList = {
+	GOT_FRIENDS_LIST: "Prodigy.Events.FriendsList.GOT_FRIENDS_LIST",
+	GET_TOTAL_FRIEND_REQUESTS: "Prodigy.Events.FriendsList.GET_TOTAL_FRIEND_REQUESTS",
+	CLEAR_FRIEND_REQUESTS_CACHE: "Prodigy.Events.FriendsList.CLEAR_FRIEND_REQUESTS_CACHE",
+	GET_FRIEND_REQUEST_LIST: "Prodigy.Events.FriendsList.GET_FRIEND_REQUEST_LIST",
+	GOT_FRIEND_REQUEST_LIST: "Prodigy.Events.FriendsList.GOT_FRIEND_REQUEST_LIST",
+	SET_REQUESTS: "Prodigy.Events.FriendsList.SET_REQUESTS",
+	SEND_REQUEST: "Prodigy.Events.FriendsList.SEND_REQUEST",
+	CANCEL_REQUEST: "Prodigy.Events.FriendsList.CANCEL_REQUEST",
+	ACCEPT_REQUEST: "Prodigy.Events.FriendsList.ACCEPT_REQUEST",
+	REJECT_REQUEST: "Prodigy.Events.FriendsList.REJECT_REQUEST",
+	REQUEST_SENT: "Prodigy.Events.FriendsList.REQUEST_SENT",
+	REQUEST_CANCELLED: "Prodigy.Events.FriendsList.REQUEST_CANCELLED",
+	REQUEST_RECEIVED: "Prodigy.Events.FriendsList.REQUEST_RECEIVED",
+	REQUEST_ACCEPTED: "Prodigy.Events.FriendsList.REQUEST_ACCEPTED",
+	REQUEST_REJECTED: "Prodigy.Events.FriendsList.REQUEST_REJECTED",
+	REMOVE_FRIEND: "Prodigy.Events.FriendsList.REMOVE_FRIEND",
+	FRIEND_REMOVED: "Prodigy.Events.FriendsList.FRIEND_REMOVED",
+	GET_FRIENDSHIP_STATUS: "Prodigy.Events.FriendsList.GET_FRIENDSHIP_STATUS",
+	GOT_FRIENDSHIP_STATUS: "Prodigy.Events.FriendsList.GOT_FRIENDSHIP_STATUS",
+	FRIENDS_APPEARANCE_UPDATED: "Prodigy.Events.FriendsList.FRIENDS_APPEARANCE_UPDATED",
+	ILLOGICAL_REQUEST_ACTION: "Prodigy.Events.FriendsList.ILLOGICAL_REQUEST_ACTION"
 }, Prodigy.Control.Element = function (e, t, i, a) {
 	Phaser.Group.call(this, e, t), Util.isDefined(i) && (this.x = i), Util.isDefined(a) && (this.y = a)
 }, Prodigy.extends(Prodigy.Control.Element, Phaser.Group, {
@@ -738,10 +889,38 @@ Prodigy.extends = function (e, t, i) {
 			w: 40,
 			h: 40
 		},
+		"tileset-forest-new": {
+			type: "spritesheet",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tilesets/",
+			url: "tileset-forest-new/10/tileset-forest-new.png",
+			w: 40,
+			h: 40
+		},
+		"tileset-firefly-new": {
+			type: "spritesheet",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tilesets/",
+			url: "tileset-firefly-new/6/tileset-firefly-new.png",
+			w: 40,
+			h: 40
+		},
 		"tileset-generic": {
 			type: "spritesheet",
 			base: f,
 			url: "tileset-generic.png",
+			w: 40,
+			h: 40
+		},
+		"tileset-generic-new": {
+			type: "spritesheet",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tilesets/",
+			url: "tileset-generic-new/3/tileset-generic-new.png",
+			w: 40,
+			h: 40
+		},
+		"tileset-activityzone": {
+			type: "spritesheet",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tilesets/",
+			url: "tileset-activityzone/2/tileset-activityzone.png",
 			w: 40,
 			h: 40
 		},
@@ -1185,6 +1364,41 @@ Prodigy.extends = function (e, t, i) {
 			base: b,
 			url: "map-bonfire_spire-e6.json"
 		},
+		"map-activity_zone-a1": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-a1/7/map-activity_zone-a1.json"
+		},
+		"map-activity_zone-a2": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-a2/5/map-activity_zone-a2.json"
+		},
+		"map-activity_zone-b1": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-b1/9/map-activity_zone-b1.json"
+		},
+		"map-activity_zone-b2": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-b2/9/map-activity_zone-b2.json"
+		},
+		"map-activity_zone-c1": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-c1/8/map-activity_zone-c1.json"
+		},
+		"map-activity_zone-c2": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-c2/7/map-activity_zone-c2.json"
+		},
+		"map-activity_zone-b3": {
+			type: "json",
+			base: "https://cdn.prodigygame.com/game/assets/v1/tiled-data/",
+			url: "map-activity_zone-b3/6/map-activity_zone-b3.json"
+		},
 		"map-dyno-a0": {
 			type: "json",
 			base: b,
@@ -1222,6 +1436,18 @@ Prodigy.extends = function (e, t, i) {
 			base: I,
 			url: "npc-sprite-bok.png",
 			json: "npc-sprite-bok.json"
+		},
+		"npc-face-swoopy": {
+			type: "atlas",
+			base: "https://cdn.prodigygame.com/game/assets/v1/atlases/npc-face-swoopy/1/",
+			url: "npc-face-swoopy.png",
+			json: "npc-face-swoopy.json"
+		},
+		"npc-sprite-swoopy": {
+			type: "atlas",
+			base: "https://cdn.prodigygame.com/game/assets/v1/atlases/npc-sprite-swoopy/1/",
+			url: "npc-sprite-swoopy.png",
+			json: "npc-sprite-swoopy.json"
 		},
 		"npc-face-clankboot": {
 			type: "atlas",
@@ -27122,7 +27348,7 @@ Prodigy.extends = function (e, t, i) {
 	}, {
 		text: "Lost on a quest? Follow the white hand to your next goal!"
 	}, {
-		text: "Subscribe to UltraThyme100 on YouTube and join our Discord, Yapin, and Stoat servers to support us!"
+		text: "Subscribe to UltraThyme100 on YouTube, join our Sable Space/Room, and join our Discord, Yapin, and Stoat servers to support us!"
 	}, {
 		text: "If you equip something, go to another zone or a battle to get healed." // Auto-Heal is gonna be a thing!
 	}, {
@@ -27168,11 +27394,9 @@ Prodigy.extends = function (e, t, i) {
 	}, {
 		text: "Want to change your equipment? Open up the Backpack from the Main Menu!"
 	}, {
-		text: "If the next button doesn't work after clicking/tapping on the offline button, play on another account."
+		text: "If the next button doesn't work after clicking/tapping on the offline button, clear all cookies and then play on another account."
 	}, {
 		text: "Want to say anything that the chat doesn't provide? Open the chat feature, type anything in the box, and then press enter."
-	}, {
-		text: 'Want to join our Sable Space? Our SSA (Sable Space/Room Address) is "#ultrathyme:matrix.org".'
 	}]
 }, Prodigy.Hints.prototype = {
 	getRandomHint: function (e) {
@@ -39583,6 +39807,10 @@ Ad.iosMembershipSuccess = function () {
 			icon: "bounty",
 			top: "",
 			bot: "Bounties"
+		}, {
+			icon: "award",
+			top: "",
+			bot: "Awards"
 		}], !0);
 		var t = this.game.prodigy.create.element(this, 0, 0);
 		t.setRenderState(!0), t.add(new Phaser.TileSprite(this.game, 51, 220, 1178, 40, "core", "blue-top")), t.add(new Phaser.TileSprite(this.game, 51, 260, 1178, 340, "core", "blue-mid")), t.add(new Phaser.TileSprite(this.game, 51, 600, 1178, 40, "core", "blue-top2")), Prodigy.RenderMenu.prototype.create.call(this), this.setMode(e)
@@ -40130,7 +40358,7 @@ Ad.iosMembershipSuccess = function () {
 		}), this.game.prodigy.create.panel(this.panel, 40, 160, 8, 4, "white").alpha = .5, this.game.prodigy.create.font(this.panel, 50, 170, "UltraThyme42\n\nToonigy a.k.a. MrsMango", {
 			font: "black",
 			width: 300
-		}), this.content = this.game.prodigy.create.element(this, 500, 170), this.game.prodigy.create.panel(this.panel, 430, 160, 8, 8, "white").alpha = .5, this.game.prodigy.create.font(this.panel, 440, 170, "Daboss7173\n\nEntrapta\n\nTytochan\n\nxdijd a.k.a. meowgoober\n\nZolyth6\n\nFireProdigy", {
+		}), this.content = this.game.prodigy.create.element(this, 500, 170), this.game.prodigy.create.panel(this.panel, 430, 160, 8, 8, "white").alpha = .5, this.game.prodigy.create.font(this.panel, 440, 170, "Daboss7173\n\nEntrapta\n\nTytochan\n\nxdijd a.k.a. meowgoober\n\nZolyth6\n\nFireProdigy\n\nMira Glassfriend", {
 			font: "black",
 			width: 300
 		}), this.content = this.game.prodigy.create.element(this, 500, 170), this.game.prodigy.create.panel(this.panel, 40, 360, 8, 3, "white").alpha = .5, this.game.prodigy.create.font(this.panel, 50, 370, "Prodigy Education a.k.a. SMARTeacher", {
@@ -41143,7 +41371,24 @@ Ad.iosMembershipSuccess = function () {
 		e.reload(), e.showName(!0), this.showContentA(), this.showContentB(), Prodigy.RenderMenu.prototype.create.call(this)
 	},
 	showContentA: function () {
-		//It's useless! 😢
+		var e = this.contentA = this.game.prodigy.create.panel(this, 40, 140, 10, 10, "shine2");
+		e.add(new Phaser.TileSprite(this.game, 11, 80, 378, 40, "core", "blue-top")), e.add(new Phaser.TileSprite(this.game, 11, 120, 378, 200, "core", "blue-mid")), e.add(new Phaser.TileSprite(this.game, 11, 320, 378, 40, "core", "blue-top2")), e.add(this.game.prodigy.create.sprite(20, 20, "icons", "wizard")), this.game.prodigy.create.font(e, 120, 40, "New Teacher?", {
+			font: "button",
+			size: 36
+		}), this.game.prodigy.create.font(e, 20, 120, "Click the button below to add your character to your new class!", {
+			font: "black",
+			width: 360
+		});
+		var t = this.game.prodigy.create.textButton(e, 100, 290, {
+			icon: "yes",
+			text: "update"
+		}, this.showClassCode.bind(this));
+		if (Util.isDefined(this.game.prodigy.player.owners))
+			for (var i = 0; i < this.game.prodigy.player.owners.length; i++) {
+				var a = this.game.prodigy.player.owners[i];
+				if (a.startDate >= 143801786e4) return this.off.highlight(!0, 0, -30), void 0
+			}
+		t.highlight(!0, 100)
 	},
 	showContentB: function () {
 		//Removed Second Panel in Character View
@@ -41402,7 +41647,7 @@ Ad.iosMembershipSuccess = function () {
 		this.visible = e
 	}
 }), Prodigy.Menu.NavBar = function (e, t, i, a) {
-	Prodigy.Control.Element.call(this, e, t), this.menu = a, this.disable = i, this.btns = [], this.addBook(), this.addStylist(), this.addBag(), this.addPets(), this.addMap(), this.addLeaderboard(), this.addChat(), this.addSettings(), this.addCredits(), this.addMailbox();
+	Prodigy.Control.Element.call(this, e, t), this.menu = a, this.disable = i, this.btns = [], this.addBook(), this.addBag(), this.addPets(), this.addMap(), this.addLeaderboard(), this.addChat(), this.addSettings(), this.addCredits(), this.addMailbox();
 	for (var s = 0; s < this.btns.length; s++) s > 0 && (this.btns[s].x = this.btns[s - 1].x + this.btns[s - 1].width + 5), this.btns[s].y = -this.btns[s].height
 }, Prodigy.extends(Prodigy.Menu.NavBar, Prodigy.Control.Element, {
 	constructor: Prodigy.Menu.NavBar,
@@ -42022,7 +42267,11 @@ Prodigy.Menu.LeaderPrompt = function (e, t) {
 			icon: "move",
 			top: "Go To",
 			bot: "House"
-		}, this.toHouse.bind(this)).setActive(!Util.isDefined(a) || a.quest.ID > 5), e.push(this.game.prodigy.create.advButton(this.base, t + 330, i, {
+		}, this.toHouse.bind(this)).setActive(!Util.isDefined(a) || a.quest.ID > 5), this.game.prodigy.create.advButton(this.base, t + 110, i, {
+			icon: "player",
+			top: "Change",
+			bot: "Style"
+		}, this.openStylist.bind(this, 0, 0)), e.push(this.game.prodigy.create.advButton(this.base, t + 330, i, {
 			icon: "bag",
 			top: "View",
 			bot: "Gear"
@@ -42121,6 +42370,9 @@ Prodigy.Menu.LeaderPrompt = function (e, t) {
 	},
 	toHouse: function () {
 		this.game.prodigy.network.getCharData(this.player.userID, ["house"], this.dormLoaded.bind(this, this.player.userID))
+	},
+	openStylist: function () {
+		this.game.prodigy.open.stylist()
 	},
 	dormLoaded: function (e, t) {
 		Util.isDefined(t) && Util.isDefined(t[e].house) && (this.player.house.setItems(Util.getObject(t[e].house)), this.game.state.states.Dorm.player = this.player, this.game.state.start("Dorm"))
@@ -42924,7 +43176,9 @@ Prodigy.Menu.LeaderPrompt = function (e, t) {
 			text: "FREE"
 		}, this.buy.bind(this)), this.renameBtn = this.game.prodigy.create.textButton(this.data, 74, 365, {
 			text: "Rename"
-		}, this.renameWizard.bind(this)), this.toggleGender.Btn, this.game.prodigy.create.textButton(this.data, 74, -75, {
+		}, this.renameWizard.bind(this)), this.rename2Btn = this.game.prodigy.create.textButton(this.data, -174, -75, {
+			text: "Nickname"
+		}, this.renameWizard2.bind(this)), this.toggleGender.Btn, this.game.prodigy.create.textButton(this.data, 74, -75, {
 			text: "Gender"
 		}, this.toggleGender.bind(this)), this.gold = this.game.prodigy.create.font(this, 50, 655, "[gold] " + this.game.prodigy.player.getGold(!0), {
 			size: 40
@@ -43056,6 +43310,9 @@ Prodigy.Menu.LeaderPrompt = function (e, t) {
 	},
 	renameWizard: function () {
 		promptRenameWizard(this.game)
+	},
+	renameWizard2: function () {
+		promptRenameWizard2(this.game)
 	},
 	completePurchase: function () {
 		this.player.appearance.setHairStyle(this.playerCopy.appearance.getHairStyle()), this.player.appearance.setHairColor(this.playerCopy.appearance.getHairColor()), this.player.appearance.setEyeColor(this.playerCopy.appearance.getEyeColor()), this.player.appearance.setSkinColor(this.playerCopy.appearance.getSkinColor()), this.player.appearanceChanged = !0, this.close()
@@ -45120,7 +45377,7 @@ Prodigy.Menu.LeaderPrompt = function (e, t) {
 	startBattle: function (e, t) {
 		if (t) {
 			var i = function (e) {
-					"Dino" === this.data.tag ? e.prodigy.world.teleport("dyno-A0", 280, 440) : (e.state.states[this.data.tag].fromQuest = !0, e.state.start(this.data.tag))
+					"Dino" === this.data.tag ? e.state.start("Dino", 280, 440) : (e.state.states[this.data.tag].fromQuest = !0, e.state.start(this.data.tag))
 				},
 				a = e.mods || {};
 			a.screen = this.data.battle.screen, a.quest = e, a.encounter = e.encounter, a.zoneID = this.data.ID, a.quest = e, a.drops = Util.isDefined(e.drops) ? e.drops : this.data.battle.drops, a.difficulty = e.difficulty, Util.isDefined(a.difficulty) || (a.difficulty = Math.floor(this.game.prodigy.player.getLevel() / 15)), Util.isDefined(e.boss) && (a.boss = e.boss, a.boss.level = this.game.prodigy.player.getLevel(), a.boss.maxHP = 20 + Math.floor(a.boss.level / 100 * 40 * 4), a.difficulty = Math.floor(a.boss.level / 10)), a.opponent = e.opponent, Util.isDefined(e.pets) && (a.pets = e.pets), (a.boss || a.opponent || a.pets) && (a.catch = !1), this.game.prodigy.battle.start(a, i.bind(this, this.game, !1), i.bind(this, this.game, !0), null, this.data.tag)
@@ -46310,6 +46567,49 @@ Prodigy.Menu.LeaderPrompt = function (e, t) {
 				y: r
 			}, 1e3, Phaser.Easing.Quadratic.Out).delay(e).start()
 		}
+	}
+}), Prodigy.Container.Swoopy = function (e, t, i, a, s) {
+	Prodigy.Container.CreatureContainer.call(this, e, t, {
+		name: "Swoopy",
+		npc: !0,
+		nameX: -175,
+		nameY: -100
+	}, null, i, a), this.tweens = [], this.content = t, this.coords = {
+		x: i,
+		y: a
+	}, this.onClick = s, this.idleCounter = 0, this.setup()
+}, Prodigy.extends(Prodigy.Container.Swoopy, Prodigy.Container.CreatureContainer, {
+	constructor: Prodigy.Container.Swoopy,
+	setup: function () {
+		var e = "npc-sprite-swoopy",
+			t = "body-",
+			i = "l-arm-",
+			a = "r-arm-",
+			s = "puff-",
+			r = "legs-",
+			o = "backpack-",
+			n = "shadow-";
+		this.sprite = this.game.prodigy.create.element(this.content, this.coords.x, this.coords.y);
+		var h = -80;
+		this.backPack = this.sprite.add(this.game.prodigy.create.sprite(0, 37 + h, e, o + "0")), this.lArm = this.sprite.add(this.game.prodigy.create.sprite(36, 47 + h, e, i + "0")), this.rArm = this.sprite.add(this.game.prodigy.create.sprite(0, 47 + h, e, a + "0")), this.shadow = this.sprite.add(this.game.prodigy.create.sprite(1, 72 + h, e, n + "0")), this.legs = this.sprite.add(this.game.prodigy.create.sprite(11, 68 + h, e, r + "0")), this.puff = this.sprite.add(this.game.prodigy.create.sprite(11, 0 + h, e, s + "0")), this.body = this.sprite.add(this.game.prodigy.create.sprite(2, 30 + h, e, t + "0"));
+		for (var l = 0; l < this.sprite.children.length; l++) this.sprite.children[l].inputEnabled = !0, this.sprite.children[l].events.onInputDown.add(this.onClick);
+		this.standTween1 = [], this.standTween1.push(new Prodigy.TweenController(this.game, this.body)), this.standTween1[0].set("y", [this.body.y, this.body.y + 1, this.body.y + 1, this.body.y], 150, 9999), this.standTween1.push(new Prodigy.TweenController(this.game, this.puff)), this.standTween1[1].set("y", [this.puff.y, this.puff.y, this.puff.y + 1, this.puff.y + 1], 150, 9999), this.standTween1.push(new Prodigy.TweenController(this.game, this.rArm)), this.standTween1[2].set("y", [this.rArm.y, this.rArm.y + 1, this.rArm.y + 1, this.rArm.y], 150, 9999), this.standTween1.push(new Prodigy.TweenController(this.game, this.lArm)), this.standTween1[3].set("y", [this.lArm.y, this.lArm.y + 1, this.lArm.y + 1, this.lArm.y], 150, 9999), this.standTween1.push(new Prodigy.TweenController(this.game, this.backPack)), this.standTween1[4].set("y", [this.backPack.y, this.backPack.y + 1, this.backPack.y + 1, this.backPack.y], 150, 9999), this.standTween1[4].end.call(this.standTween1[4], this.updateIdleCounter.bind(this)), this.standTween2 = [], this.standTween2.push(new Prodigy.TweenController(this.game, this.body)), this.standTween2[0].set("frameName", [t + "0", t + "0", t + "1", t + "1", t + "0", t + "0", t + "0", t + "0", t + "0", t + "2", t + "2", t + "0", t + "0"], 150, 9999), this.standTween2.push(new Prodigy.TweenController(this.game, this.body)), this.standTween2[1].set("y", [this.body.y, this.body.y, this.body.y + 1, this.body.y + 1, this.body.y, this.body.y, this.body.y, this.body.y, this.body.y, this.body.y + 1, this.body.y + 1, this.body.y, this.body.y], 150, 9999), this.standTween2.push(new Prodigy.TweenController(this.game, this.puff)), this.standTween2[2].set("y", [this.puff.y, this.puff.y, this.puff.y, this.puff.y + 1, this.puff.y + 1, this.puff.y, this.puff.y, this.puff.y - 1, this.puff.y - 1, this.puff.y, this.puff.y, this.puff.y + 1, this.puff.y + 1], 150, 9999), this.standTween2.push(new Prodigy.TweenController(this.game, this.rArm)), this.standTween2[3].set("y", [this.rArm.y, this.rArm.y, this.rArm.y + 1, this.rArm.y + 2, this.rArm.y + 1, this.rArm.y - 1, this.rArm.y - 1, this.rArm.y, this.rArm.y, this.rArm.y, this.rArm.y, this.rArm.y, this.rArm.y], 150, 9999), this.standTween2.push(new Prodigy.TweenController(this.game, this.lArm)), this.standTween2[4].set("frameName", [i + "0", i + "0", i + "1", i + "2", i + "2", i + "2", i + "2", i + "2", i + "2", i + "2", i + "2", i + "0", i + "0"], 150, 9999), this.standTween2.push(new Prodigy.TweenController(this.game, this.lArm)), this.standTween2[5].set("y", [this.lArm.y, this.lArm.y, this.lArm.y + 1, this.lArm.y + 1, this.lArm.y, this.lArm.y - 2, this.lArm.y - 2, this.lArm.y - 1, this.lArm.y - 1, this.lArm.y, this.lArm.y, this.lArm.y, this.lArm.y], 150, 9999), this.standTween2.push(new Prodigy.TweenController(this.game, this.backPack)), this.standTween2[6].set("y", [this.backPack.y, this.backPack.y, this.backPack.y + 1, this.backPack.y + 1, this.backPack.y + 1, this.backPack.y, this.backPack.y - 1, this.backPack.y - 1, this.backPack.y + 1, this.backPack.y + 1, this.backPack.y, this.backPack.y], 150, 9999), this.standTween2[6].end.call(this.standTween2[6], this.resetToDefaultIdle.bind(this)), this.tweens = this.standTween1, this.showName(!0), this.stand()
+	},
+	update: function () {
+		Prodigy.Container.CreatureContainer.prototype.update.call(this);
+		for (var e = 0; e < this.tweens.length; e++) this.tweens[e].update()
+	},
+	walk: function () {
+		this.stand()
+	},
+	stand: function () {
+		for (var e = 0; e < this.tweens.length; e++) this.tweens[e].start()
+	},
+	updateIdleCounter: function () {
+		this.idleCounter++, this.idleCounter > 3 + 3 * Math.random() && (this.tweens = this.standTween2, this.stand(), this.idleCounter = 0)
+	},
+	resetToDefaultIdle: function () {
+		this.tweens = this.standTween1, this.stand()
 	}
 }), Prodigy.Container.RegisterPage = function (e, t, i) {
 	Prodigy.Control.Element.call(this, e, t), this.data = i, this.visible = !1, this.backBtn = this.game.prodigy.create.textButton(this, 30, 150, {
@@ -47944,40 +48244,50 @@ var QuestProgress = function () {
 	return e.prototype = Object.create(Prodigy.Control.Element.prototype), e.prototype.process = function (e, t) {
 		this.visible = !1;
 		var i = null;
-		Util.isDefined(this.text) && (i = this.text.text, this.text.destroy()), this.state.frameName = this.icon.frameName = "quest", this.state.visible = this.icon.visible = !0;
-		var a = e.getQuestState();
-		if (Util.isDefined(a) && Util.isDefined(a.req)) {
-			var s = e.getQuest(a.ID);
-			if (Util.isDefined(s)) {
-				if (e.isQuestComplete(a.ID)) {
+		if (Util.isDefined(this.text) && (i = this.text.text, this.text.destroy()), this.state.frameName = this.icon.frameName = "quest", this.state.visible = this.icon.visible = !0, Util.isDefined(e.getState("dailyQuest"))) {
+			if (e.util.hasDailyQuestExpired() || e.util.isDailyQuestComplete() && e.getState("handedOverQuest")) return;
+			var a = e.util.getDailyQuestDescription(e.util.generateQuestId());
+			e.util.isDailyQuestComplete() ? (this.icon.frameName = this.state.frameName = "quest-complete", this.text = this.game.prodigy.create.font(this, 98, 24, "Job Complete!", {
+				align: "center",
+				width: 204,
+				size: 20
+			})) : "pet" === a.type && (this.icon.frameName = Util.convertItemToIcon(a), this.state.visible = !1, this.text = this.game.prodigy.create.font(this, 50, 24, "Defeat " + a.N + " more", {
+				size: 20
+			})), this.banner.visible = !0, this.icon.x = 350 - this.icon.width, this.visible = !0
+		}
+		var s = e.getQuestState();
+		if (Util.isDefined(s) && Util.isDefined(s.req)) {
+			var r = e.getQuest(s.ID);
+			if (Util.isDefined(r)) {
+				if (e.isQuestComplete(s.ID)) {
 					if (this.icon.frameName = this.state.frameName = "quest-complete", this.text = this.game.prodigy.create.font(this, 98, 24, "Job Complete!", {
 							align: "center",
 							width: 204,
 							size: 20
-						}), !s.chain && !e.isQuestProc(a.ID) && !t.isQuestHub) {
-						e.procQuest(a.ID);
-						var r = this.game.prodigy.event.create();
-						if (r.set(this.user, "evtProc", !0), Util.isDefined(s.onProc) && s.onProc.length > 0)
-							for (var o = 0; o < s.onProc.length; o++) r.text(s.onProc[o], "noot");
-						else r.text(41, "noot");
-						r.set(this.user, "evtProc", !1), r.start()
+						}), !r.chain && !e.isQuestProc(s.ID) && !t.isQuestHub) {
+						e.procQuest(s.ID);
+						var o = this.game.prodigy.event.create();
+						if (o.set(this.user, "evtProc", !0), Util.isDefined(r.onProc) && r.onProc.length > 0)
+							for (var n = 0; n < r.onProc.length; n++) o.text(r.onProc[n], "noot");
+						else o.text(41, "noot");
+						o.set(this.user, "evtProc", !1), o.start()
 					}
-				} else if (Util.isDefined(s.area) && !Util.inArray(s.area, this.game.prodigy.player.data.zone)) this.text = this.game.prodigy.create.font(this, 98, 24, "Follow Path", {
+				} else if (Util.isDefined(r.area) && !Util.inArray(r.area, this.game.prodigy.player.data.zone)) this.text = this.game.prodigy.create.font(this, 98, 24, "Follow Path", {
 					align: "center",
 					width: 204,
 					size: 20
 				});
 				else {
-					var n = a.req;
-					s.desc ? this.text = this.game.prodigy.create.font(this, 98, 24, s.desc, {
+					var a = s.req;
+					r.desc ? this.text = this.game.prodigy.create.font(this, 98, 24, r.desc, {
 						align: "center",
 						width: 204,
 						size: 20
-					}) : Util.inArray(["item", "weapon", "hat", "outfit", "boots", "key"], n.type) ? (this.icon.frameName = Util.convertItemToIcon(n), this.state.visible = !1, this.text = this.game.prodigy.create.font(this, 50, 24, "Collect " + Math.max(0, n.N - this.game.prodigy.player.backpack.hasItem(n.type, n.ID)) + " more", {
+					}) : Util.inArray(["item", "weapon", "hat", "outfit", "boots", "key"], a.type) ? (this.icon.frameName = Util.convertItemToIcon(a), this.state.visible = !1, this.text = this.game.prodigy.create.font(this, 50, 24, "Collect " + Math.max(0, a.N - this.game.prodigy.player.backpack.hasItem(a.type, a.ID)) + " more", {
 						size: 20
-					})) : "pet" === n.type ? (this.icon.frameName = Util.convertItemToIcon(n), this.state.visible = !1, this.text = this.game.prodigy.create.font(this, 50, 24, "Defeat " + n.N + " more", {
+					})) : "pet" === a.type ? (this.icon.frameName = Util.convertItemToIcon(a), this.state.visible = !1, this.text = this.game.prodigy.create.font(this, 50, 24, "Defeat " + a.N + " more", {
 						size: 20
-					})) : "clear" === n.type && (this.state.visible = !1, console.log(n), this.text = this.game.prodigy.create.font(this, 50, 24, "Clear the " + n.T, {
+					})) : "clear" === a.type && (this.state.visible = !1, this.text = this.game.prodigy.create.font(this, 50, 24, "Clear the " + a.T, {
 						size: 20
 					}))
 				}
@@ -48171,6 +48481,32 @@ function promptRenameWizard(game) {
 	if (!name) return game.prodigy.open.message("Your wizard needs a name!", null, null, "Rename Wizard");
 	if (name.length > 24) name = name.substring(0, 24);
 	player.appearance.setName(name), player.appearanceChanged = !0;
+	try {
+		// Wizard name is the display name: keep the online account in sync.
+		if (window.FirebaseCore && FirebaseCore.user && FirebaseCore.syncDisplayName) FirebaseCore.syncDisplayName(name)
+	} catch (e) {
+		console.log("display-name sync failed: " + e)
+	}
+	try {
+		if (Util.isDefined(LocalSave)) {
+			var saves = LocalSave.readSaves();
+			oldName !== name && Util.isDefined(saves[oldName]) && (saves[name] = saves[oldName], delete saves[oldName], LocalSave.writeSaves(saves));
+			LocalSave.saveToBrowser()
+		}
+	} catch (e) {
+		console.log("Failed to migrate save after rename: " + e)
+	}
+	game.prodigy.open.message("Your wizard is now known as " + name + "!", null, null, "Rename Wizard")
+}
+function promptRenameWizard2(game) {
+	var player = game.prodigy.player,
+		oldName = player.appearance.getName(),
+		input = window.prompt("Enter a new nickname for your wizard:", oldName);
+	if (null === input) return;
+	var name = String(input).replace(/\s+/g, " ").trim();
+	if (!name) return game.prodigy.open.message("Your wizard needs a nickname!", null, null, "Rename Wizard");
+	if (name.length > 24) name = name.substring(0, 24);
+	player.appearance.setNickname(name), player.appearanceChanged = !0;
 	try {
 		// Wizard name is the display name: keep the online account in sync.
 		if (window.FirebaseCore && FirebaseCore.user && FirebaseCore.syncDisplayName) FirebaseCore.syncDisplayName(name)
@@ -49719,6 +50055,7 @@ Prodigy.Zone = function (e) {
 		shiverchill: new Prodigy.Shiverchill(e),
 		skywatch: new Prodigy.Skywatch(e),
 		lamplight: new Prodigy.Lamplight(e),
+		activity_zone: new Prodigy.Activity_Zone(e),
 		dyno: new Prodigy.Dyno(e),
 		bonfire_spire: new Prodigy.Bonfire_Spire(e)
 	}, this.states = ["bounties"]
@@ -50205,6 +50542,9 @@ Prodigy.Zone = function (e) {
 			type: "outfit"
 		}, {
 			ID: 36,
+			type: "pet"
+		}, {
+			ID: 81,
 			type: "pet"
 		}]
 	}
@@ -50923,6 +51263,9 @@ Prodigy.Zone = function (e) {
 	}, ["forest-D3"], [16, 17], [], [39], [{
 		type: "gold",
 		N: 200
+	}, {
+		type: "spell",
+		ID: 14
 	}], !1)
 }, Prodigy.extends(Prodigy.Forest_Q6, Prodigy.Quest, {
 	constructor: Prodigy.Forest_Q6,
@@ -50986,7 +51329,7 @@ Prodigy.Zone = function (e) {
 		N: 2
 	}, ["forest-A3"], [21, 22, 23], [], [39], [{
 		type: "spell",
-		ID: 14
+		ID: 15
 	}], !1)
 }, Prodigy.extends(Prodigy.Forest_Q8, Prodigy.Quest, {
 	constructor: Prodigy.Forest_Q8,
@@ -51065,6 +51408,9 @@ Prodigy.Zone = function (e) {
 	}, ["forest-A5"], [27, 28, 29], [], [30], [{
 		type: "gold",
 		N: 200
+	}, {
+		type: "spell",
+		ID: 16
 	}], !1)
 }, Prodigy.extends(Prodigy.Forest_Q10, Prodigy.Quest, {
 	constructor: Prodigy.Forest_Q10,
@@ -51139,7 +51485,7 @@ Prodigy.Zone = function (e) {
 		N: 1
 	}, ["forest-D3"], [33, 34], [], [35], [{
 		type: "spell",
-		ID: 15
+		ID: 17
 	}, {
 		type: "key",
 		ID: 3
@@ -52456,6 +52802,9 @@ Prodigy.Zone = function (e) {
 	}, ["shiverchill-B8"], [21, 22], [69], [0], [{
 		type: "gold",
 		N: 100
+	}, {
+		type: "spell",
+		ID: 20
 	}], !1)
 }, Prodigy.extends(Prodigy.Shiverchill_Q7, Prodigy.Quest, {
 	constructor: Prodigy.Shiverchill_Q7,
@@ -52515,7 +52864,7 @@ Prodigy.Zone = function (e) {
 		N: 2
 	}, ["shiverchill-B10"], [10, 11], [], [0, 1], [{
 		type: "spell",
-		ID: 20
+		ID: 21
 	}], !1)
 }, Prodigy.extends(Prodigy.Shiverchill_Q10, Prodigy.Quest, {
 	constructor: Prodigy.Shiverchill_Q10
@@ -52560,6 +52909,9 @@ Prodigy.Zone = function (e) {
 	}, ["shiverchill-A3", "shiverchill-B3"], [30, 2, 31, 32, 33], [], [0], [{
 		type: "outfit",
 		ID: 47
+	}, {
+		type: "spell",
+		ID: 22
 	}], !1)
 }, Prodigy.extends(Prodigy.Shiverchill_Q12, Prodigy.Quest, {
 	constructor: Prodigy.Shiverchill_Q12,
@@ -52662,7 +53014,7 @@ Prodigy.Zone = function (e) {
 		N: 3
 	}, ["shiverchill-B10"], [10, 11], [], [0, 1], [{
 		type: "spell",
-		ID: 21
+		ID: 23
 	}], !1)
 }, Prodigy.extends(Prodigy.Shiverchill_Q14, Prodigy.Quest, {
 	constructor: Prodigy.Shiverchill_Q14
@@ -54040,6 +54392,9 @@ Prodigy.Zone = function (e) {
 	}, ["skywatch-D1"], [23, 24], [], [1], [{
 		type: "gold",
 		N: 200
+	}, {
+		type: "spell",
+		ID: 26
 	}])
 }, Prodigy.extends(Prodigy.Skywatch_Q6, Prodigy.Quest, {
 	constructor: Prodigy.Skywatch_Q6,
@@ -54138,6 +54493,9 @@ Prodigy.Zone = function (e) {
 	}, {
 		type: "outfit",
 		ID: 5
+	}, {
+		type: "spell",
+		ID: 27
 	}])
 }, Prodigy.extends(Prodigy.Skywatch_Q8, Prodigy.Quest, {
 	constructor: Prodigy.Skywatch_Q8,
@@ -54234,7 +54592,7 @@ Prodigy.Zone = function (e) {
 		N: 1
 	}, ["skywatch-D3"], [30], [], [1, 46], [{
 		type: "spell",
-		ID: 26
+		ID: 28
 	}])
 }, Prodigy.extends(Prodigy.Skywatch_Q10, Prodigy.Quest, {
 	constructor: Prodigy.Skywatch_Q10,
@@ -54384,7 +54742,7 @@ Prodigy.Zone = function (e) {
 		N: 1
 	}, ["skywatch-E4"], [37, 38], [], [39, 40, 41], [{
 		type: "spell",
-		ID: 27
+		ID: 29
 	}, {
 		type: "key",
 		ID: 10
@@ -55495,6 +55853,9 @@ Prodigy.Zone = function (e) {
 	}, {
 		type: "outfit",
 		ID: 56
+	}, {
+		type: "spell",
+		ID: 2
 	}])
 }, Prodigy.extends(Prodigy.Bonfire_Spire_Q7, Prodigy.Quest, {
 	constructor: Prodigy.Bonfire_Spire_Q7,
@@ -55549,6 +55910,9 @@ Prodigy.Zone = function (e) {
 		type: "item",
 		ID: 91,
 		N: 1
+	}, {
+		type: "spell",
+		ID: 3
 	}])
 }, Prodigy.extends(Prodigy.Bonfire_Spire_Q9, Prodigy.Quest, {
 	constructor: Prodigy.Bonfire_Spire_Q9,
@@ -55628,7 +55992,7 @@ Prodigy.Zone = function (e) {
 		K: 1
 	}, ["bonfire_spire-C4"], [29, 30, 31, 32, 33, 34], [], [0, 1], [{
 		type: "spell",
-		ID: 2
+		ID: 4
 	}])
 }, Prodigy.extends(Prodigy.Bonfire_Spire_Q11, Prodigy.Quest, {
 	constructor: Prodigy.Bonfire_Spire_Q11,
@@ -55794,7 +56158,7 @@ Prodigy.Zone = function (e) {
 		N: 1
 	}, ["bonfire_spire-D5"], [41, 42], [], [45, 46, 1, 47], [{
 		type: "spell",
-		ID: 3
+		ID: 5
 	}, {
 		type: "key",
 		ID: 11
@@ -56911,7 +57275,435 @@ Arena.AUDIO = [{
 			type: "outfit"
 		}]
 	}]
-}, Prodigy.Lamplight = function (e) {
+}, Prodigy.Activity_Zone = function (e) {
+	Prodigy.Zone.call(this, e), this.name = "Activity_Zone", this.ID = "activity_zone", this.battleBG = "bg-battle-forest", this.onFaint = "activity_zone-B3", this.questHub = "activity_zone-B3", this.states = ["firstVisit", "dailyQuest", "questCompleteDialogue", "questExpiredDialogue", "handedOverQuest", "chest1", "npc-sprite-swoopy"], this.monsterIds = [{
+		ID: 19
+	}, {
+		ID: 21
+	}, {
+		ID: 22
+	}, {
+		ID: 34
+	}, {
+		ID: 36
+	}, {
+		ID: 37
+	}, {
+		ID: 41
+	}, {
+		ID: 53
+	}, {
+		ID: 54
+	}, {
+		ID: 58
+	}, {
+		ID: 60
+	}, {
+		ID: 64
+	}, {
+		ID: 65
+	}, {
+		ID: 67
+	}, {
+		ID: 70
+	}, {
+		ID: 71
+	}, {
+		ID: 75
+	}, {
+		ID: 82
+	}, {
+		ID: 88
+	}, {
+		ID: 93
+	}], this.util = new Prodigy.Activity_ZoneUtil(e, this);
+	var t = ["tileset-forest-new", "tileset-generic-new", "tileset-collisions", "tileset-activityzone", "npc-sprite-swoopy"];
+	this.maps = {
+		A1: new Prodigy.Activity_Zone_A1(this, t),
+		A2: new Prodigy.Activity_Zone_A2(this, t),
+		B1: new Prodigy.Activity_Zone_B1(this, t),
+		B2: new Prodigy.Activity_Zone_B2(this, t),
+		B3: new Prodigy.Activity_Zone_B3(this, t),
+		C1: new Prodigy.Activity_Zone_C1(this, t),
+		C2: new Prodigy.Activity_Zone_C2(this, t)
+	}
+}, Prodigy.extends(Prodigy.Activity_Zone, Prodigy.Zone, {
+	constructor: Prodigy.Activity_Zone
+}), Prodigy.Activity_ZoneUtil = function (e, t) {
+	Prodigy.ZoneUtil.call(this, e, t), Prodigy.Activity_ZoneUtil.FORCE_MONSTER_TYPE = !1, Prodigy.Activity_ZoneUtil.MONSTER_ID = 0
+}, Prodigy.extends(Prodigy.Activity_ZoneUtil, Prodigy.ZoneUtil, {
+	constructor: Prodigy.Activity_ZoneUtil,
+	getDailyQuestData: function (e) {
+		var t;
+		switch (e) {
+		case 0:
+			var i = this.getMonsterId(),
+				a = "Defeat 6 " + Monsters.data[i.ID].name + (22 === i.ID ? "" : "s"),
+				s = "monster-normal-" + i.ID,
+				r = this._game.prodigy.assets.getImageBounds(s),
+				o = this._game.prodigy.assets.getImagePivots(s),
+				n = Util.isDefined(o[0]) ? -o[0] : -r[0],
+				h = -r[3];
+			t = {
+				description: a,
+				source: s,
+				frame: null,
+				xOffset: n,
+				yOffset: h
+			}
+		}
+		return t
+	},
+	getDailyQuestDescription: function (e) {
+		var t = {};
+		switch (e) {
+		case 0:
+			t = {
+				type: "pet",
+				ID: this.getMonsterId().ID,
+				N: this.getRemainingQuestObjectives()
+			}
+		}
+		return t
+	},
+	getMonsterId: function () {
+		var e;
+		if (GameConstants.get("GameConstants.Build.DEBUG") && Prodigy.Activity_ZoneUtil.FORCE_MONSTER_TYPE) e = this._zone.monsterIds[Prodigy.Activity_ZoneUtil.MONSTER_ID % this._zone.monsterIds.length];
+		else {
+			var t = this.hasDailyQuestExpired() || this.isDailyQuestComplete() || !Util.isDefined(this._zone.getState("dailyQuest")) ? Util.getDateId() : this._zone.getState("dailyQuest").dateId;
+			e = this._zone.monsterIds[Math.floor(this._game.random.frac(t) * this._zone.monsterIds.length)]
+		}
+		return e
+	},
+	getMonsterList: function () {
+		if (this.hasDailyQuestExpired() || this.isDailyQuestComplete() && this._zone.getState("handedOverQuest")) return this._zone.monsterIds;
+		for (var e = Util.copyObject(this._zone.monsterIds), t = this.getMonsterId(), i = 0; i < e.length; i++)
+			if (t.ID === e[i].ID) return e.splice(i, 1), e
+	},
+	onNpcClicked: function () {
+		var e = this._game.prodigy.event.create();
+		this._game.prodigy.network.sendAnalytics("activity-zone-npc", "speak-npc-MVP", "Events"), this.isDailyQuestComplete() === !0 ? (e.text(3, "swoopy"), e.text(4, "swoopy"), e.function(this.endQuest.bind(this))) : this.hasDailyQuestExpired() === !0 ? (e.text(0, "swoopy"), e.text(1, "swoopy"), e.function(this._game.prodigy.open.questDescription.bind(this._game.prodigy.open, this.getDailyQuestData(this.generateQuestId()), this.startQuest.bind(this)))) : e.text(2, "swoopy"), e.start()
+	},
+	startQuest: function () {
+		this.startNewDailyQuest(this.generateQuestId(), 6), this._zone.setState("questCompleteDialogue", !1), this._zone.setState("questExpiredDialogue", !1), this._zone.setState("handedOverQuest", !1), Util.isDefined(this.screen) && this.screen.process.call(this.screen, !0)
+	},
+	endQuest: function () {
+		this._zone.setState("handedOverQuest", !0), Util.isDefined(this.screen) && this.screen.process.call(this.screen, !0)
+	}
+}), Prodigy.Activity_Zone_Map = function (e, t, i, a, s, r, o) {
+	Prodigy.Map.call(this, e, t, i, a, s, r, o)
+}, Prodigy.extends(Prodigy.Activity_Zone_Map, Prodigy.Map, {
+	constructor: Prodigy.Activity_Zone_Map,
+	setup: function (e, t, i) {
+		if (Prodigy.Map.prototype.setup.call(this, e, t, i), Util.isDefined(this.monsterCoords)) {
+			var a = "Oops! You can't capture any monsters on this island.";
+			if (this._zone.util.hasDailyQuestExpired() || this._zone.util.isDailyQuestComplete()) this.defaultMonsterSetup(e, t, a);
+			else if (0 === this._zone.getState("dailyQuest").questId)
+				if (this._zone.getState("dailyQuest").questState[this.mapId] === !0) this.defaultMonsterSetup(e, t, a);
+				else
+					for (var s = this._zone.util.getMonsterId(), r = Math.floor(this.game.random.frac(this._zone.getState("dailyQuest").dateId) * this.mapId) % this.monsterCoords.length, o = {
+							randDir: !0,
+							encounter: this._zone.util.getMonsterList(),
+							catchOverrideMessage: a
+						}, n = {
+							randDir: !0,
+							encounter: [s],
+							catchOverrideMessage: a,
+							highlight: !0,
+							dailyQuest: this.mapId,
+							zoneId: this._zone.ID,
+							drops: [{
+								type: "currency",
+								ID: 9,
+								N: 2
+							}]
+						}, h = !1, l = 0; l < this.monsterCoords.length; l++) l !== r ? (h = Util.isDefined(this._monsters[l + 1]) && Util.isDefined(this._monsters[l + 1].data) && Util.isDefined(this._monsters[l + 1].data.ID) && this._monsters[l + 1].data.ID === s.ID, this.addMonster(e, t, l + 1, this.monsterCoords[l].x, this.monsterCoords[l].y, !1, o, !1, null, h)) : this.addMonster(e, t, l + 1, this.monsterCoords[l].x, this.monsterCoords[l].y, !0, n, !1, null, !0)
+		}
+	},
+	start: function (e, t, i) {
+		Prodigy.Map.prototype.start.call(this, e, t, i);
+		var a = this.game.prodigy.event.create();
+		if (Util.isDefined(this._zone.getState("questCompleteDialogue")) && this._zone.getState("questCompleteDialogue") === !1 && this._zone.util.isDailyQuestComplete()) {
+			var s = this._zone.ID.replace("_", "-");
+			this.game.prodigy.network.sendAnalytics(s + "-quests", "quests-completed-MVP", "Events"), a.text(41, "noot"), a.function(this._zone.setState.bind(this._zone, "questCompleteDialogue", !0)), a.start()
+		} else Util.isDefined(this._zone.getState("questExpiredDialogue")) && this._zone.getState("questExpiredDialogue") === !1 && this._zone.getState("handedOverQuest") === !1 && this._zone.util.hasDailyQuestExpired() && (a.text(166, "noot"), a.function(this._zone.setState.bind(this._zone, "questExpiredDialogue", !0)), a.start())
+	},
+	defaultMonsterSetup: function (e, t, i) {
+		for (var a = {
+				randDir: !0,
+				encounter: this._zone.util.getMonsterList(),
+				catchOverrideMessage: i
+			}, s = 0; s < this.monsterCoords.length; s++) this.addMonster(e, t, s + 1, this.monsterCoords[s].x, this.monsterCoords[s].y, !1, a)
+	}
+}), Prodigy.Activity_Zone_A1 = function (e, t) {
+	this.mapId = 0, this.monsterCoords = [{
+		x: 260,
+		y: 250
+	}, {
+		x: 680,
+		y: 320
+	}, {
+		x: 760,
+		y: 560
+	}], Prodigy.Activity_Zone_Map.call(this, e, "A1", "Northwest Area", 260, 620, ["activity_zone-B1", "activity_zone-A2"], t)
+}, Prodigy.extends(Prodigy.Activity_Zone_A1, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_A1,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 1240,
+			y: 220,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-B1", 100, 240, null, AreaEvent.RIGHT, !1), this.addAreaEvent(e, t, {
+			x: 1240,
+			y: 420,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-B1", 100, 420, null, AreaEvent.RIGHT, !1), this.addAreaEvent(e, t, {
+			x: 260,
+			y: 680,
+			w: 120,
+			h: 80,
+			rect: !0
+		}, "activity_zone-A2", 300, 100, null, AreaEvent.DOWN, !1), this.addAreaEvent(e, t, {
+			x: 1140,
+			y: 680,
+			w: 120,
+			h: 80,
+			rect: !0
+		}, "activity_zone-A2", 1060, 100, null, AreaEvent.UP, !1)
+	}
+}), Prodigy.Activity_Zone_A2 = function (e, t) {
+	this.mapId = 1, this.monsterCoords = [{
+		x: 480,
+		y: 240
+	}, {
+		x: 800,
+		y: 440
+	}], Prodigy.Activity_Zone_Map.call(this, e, "A2", "Western Shore", 1180, 480, ["activity_zone-B2", "activity_zone-A1"], t)
+}, Prodigy.extends(Prodigy.Activity_Zone_A2, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_A2,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 280,
+			y: 40,
+			w: 120,
+			h: 80,
+			rect: !0
+		}, "activity_zone-A1", 260, 620, null, AreaEvent.UP, !1), this.addAreaEvent(e, t, {
+			x: 1100,
+			y: 40,
+			w: 120,
+			h: 80,
+			rect: !0
+		}, "activity_zone-A1", 1140, 620, null, AreaEvent.UP, !1), this.addAreaEvent(e, t, {
+			x: 1240,
+			y: 480,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-B2", 100, 500, null, AreaEvent.RIGHT, !1)
+	}
+}), Prodigy.Activity_Zone_B1 = function (e, t) {
+	this.mapId = 2, this.monsterCoords = [{
+		x: 640,
+		y: 570
+	}], Prodigy.Activity_Zone_Map.call(this, e, "B1", "Swing Bridge", 320, 480, ["activity_zone-A1", "activity_zone-C1", "activity_zone-B2"], t)
+}, Prodigy.extends(Prodigy.Activity_Zone_B1, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_B1,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 220,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-A1", 1180, 220, null, AreaEvent.LEFT, !1), this.addAreaEvent(e, t, {
+			x: 1240,
+			y: 200,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-C1", 100, 160, null, AreaEvent.RIGHT, !1), this.addAreaEvent(e, t, {
+			x: 220,
+			y: 680,
+			w: 120,
+			h: 80,
+			rect: !0
+		}, "activity_zone-B2", 200, 100, null, AreaEvent.DOWN, !1), this.addAreaEvent(e, t, {
+			x: 1180,
+			y: 700,
+			w: 120,
+			h: 40,
+			rect: !0
+		}, "activity_zone-B2", 1160, 100, null, AreaEvent.DOWN, !1), this.addAreaEvent(e, t, {
+			x: 1260,
+			y: 620,
+			w: 40,
+			h: 120,
+			rect: !0
+		}, "activity_zone-C1", 100, 620, null, AreaEvent.RIGHT, !1), this.addAreaEvent(e, t, {
+			x: 1240,
+			y: 380,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-C1", 100, 360, null, AreaEvent.RIGHT, !1), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 420,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-A1", 1180, 440, null, AreaEvent.RIGHT, !1)
+	}
+}), Prodigy.Activity_Zone_B2 = function (e, t) {
+	this.mapId = 3, this.monsterCoords = [{
+		x: 240,
+		y: 340
+	}, {
+		x: 1e3,
+		y: 340
+	}], Prodigy.Activity_Zone_Map.call(this, e, "B2", "Island Center", 640, 360, ["activity_zone-B1", "activity_zone-A2", "activity_zone-C2", "activity_zone-B3"], t)
+}, Prodigy.extends(Prodigy.Activity_Zone_B2, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_B2,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 500,
+			w: 80,
+			h: 280,
+			rect: !0
+		}, "activity_zone-A2", 1180, 480, null, AreaEvent.LEFT, !1), this.addAreaEvent(e, t, {
+			x: 1240,
+			y: 480,
+			w: 80,
+			h: 200,
+			rect: !0
+		}, "activity_zone-C2", 100, 480, null, AreaEvent.RIGHT, !1), this.addAreaEvent(e, t, {
+			x: 200,
+			y: 40,
+			w: 160,
+			h: 80,
+			rect: !0
+		}, "activity_zone-B1", 220, 620, null, AreaEvent.UP, !1), this.addAreaEvent(e, t, {
+			x: 1160,
+			y: 40,
+			w: 160,
+			h: 80,
+			rect: !0
+		}, "activity_zone-C1", 100, 620, null, AreaEvent.UP, !1), this.addAreaEvent(e, t, {
+			x: 200,
+			y: 680,
+			w: 160,
+			h: 80,
+			rect: !0
+		}, "activity_zone-B3", 200, 100, null, AreaEvent.DOWN, !1), this.addAreaEvent(e, t, {
+			x: 1080,
+			y: 680,
+			w: 160,
+			h: 80,
+			rect: !0
+		}, "activity_zone-B3", 1080, 100, null, AreaEvent.DOWN, !1)
+	}
+}), Prodigy.Activity_Zone_B3 = function (e, t) {
+	Prodigy.Activity_Zone_Map.call(this, e, "B3", "Central Village", 640, 360, ["activity_zone-B2"], t.concat("npc-sprite-merchant"))
+}, Prodigy.extends(Prodigy.Activity_Zone_B3, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_B3,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 200,
+			y: 40,
+			w: 160,
+			h: 80,
+			rect: !0
+		}, "activity_zone-B2", 200, 620, null, AreaEvent.UP, !1), this.addAreaEvent(e, t, {
+			x: 1080,
+			y: 40,
+			w: 160,
+			h: 80,
+			rect: !0
+		}, "activity_zone-B2", 1080, 620, null, AreaEvent.UP, !1), new Prodigy.Container.Swoopy(e, t.content, 585, 300, this._zone.util.onNpcClicked.bind(this._zone.util)), Util.isDefined(this._zone.getState("firstVisit")) && this._zone.getState("firstVisit") !== !0 || this._zone.setState("firstVisit", !1), this._zone.util.screen = t
+	}
+}), Prodigy.Activity_Zone_C1 = function (e, t) {
+	this.mapId = 4, this.monsterCoords = [{
+		x: 440,
+		y: 160
+	}, {
+		x: 840,
+		y: 280
+	}, {
+		x: 400,
+		y: 440
+	}], Prodigy.Activity_Zone_Map.call(this, e, "C1", "Northeast Area", 520, 500, ["activity_zone-B1", "activity_zone-C2"], t)
+}, Prodigy.extends(Prodigy.Activity_Zone_C1, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_C1,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 140,
+			w: 80,
+			h: 200,
+			rect: !0
+		}, "activity_zone-B1", 1180, 220, null, AreaEvent.LEFT, !1), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 620,
+			w: 80,
+			h: 120,
+			rect: !0
+		}, "activity_zone-B2", 1160, 100, null, AreaEvent.LEFT, !1), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 360,
+			w: 80,
+			h: 160,
+			rect: !0
+		}, "activity_zone-B1", 1180, 420, null, AreaEvent.LEFT, !1), this.addAreaEvent(e, t, {
+			x: 1080,
+			y: 680,
+			w: 240,
+			h: 80,
+			rect: !0
+		}, "activity_zone-C2", 1060, 100, null, AreaEvent.DOWN, !1), this.addChest(e, t, "chest1", 230, 600, [{
+			type: "item",
+			ID: 96
+		}, {
+			type: "item",
+			ID: 97
+		}, {
+			type: "item",
+			ID: 106
+		}])
+	}
+}), Prodigy.Activity_Zone_C2 = function (e, t) {
+	this.mapId = 5, this.monsterCoords = [{
+		x: 440,
+		y: 160
+	}, {
+		x: 760,
+		y: 160
+	}, {
+		x: 660,
+		y: 500
+	}], Prodigy.Activity_Zone_Map.call(this, e, "C2", "River Bridge", 100, 480, ["activity_zone-C1", "activity_zone-B2"], t)
+}, Prodigy.extends(Prodigy.Activity_Zone_C2, Prodigy.Activity_Zone_Map, {
+	constructor: Prodigy.Activity_Zone_C2,
+	setup: function (e, t, i) {
+		Prodigy.Activity_Zone_Map.prototype.setup.call(this, e, t, i), this.addAreaEvent(e, t, {
+			x: 1060,
+			y: 40,
+			w: 120,
+			h: 80,
+			rect: !0
+		}, "activity_zone-C1", 1040, 620, null, AreaEvent.UP, !1), this.addAreaEvent(e, t, {
+			x: 40,
+			y: 480,
+			w: 80,
+			h: 160,
+			rect: !0
+		}, "activity_zone-B2", 1180, 480, null, AreaEvent.LEFT, !1)
+	}
+}), Prodigy.Lamplight = function (e) {
 	Prodigy.Zone.call(this, e), this.name = "Lamplight", this.ID = "lamplight", this.game = e, this.battleBG = "bg-battle-arena", this.onFaint = "lamplight-B1", this.questHub = "lamplight-B1", this.states = ["event", "1stpresent", "bounty"], this.util = new Prodigy.LamplightUtil(e);
 	var t = ["tileset-town", "tileset-generic", "zone-lamplight", "npc-sprite-gnome", "tileset-collisions"];
 	this.maps = {
@@ -57642,51 +58434,7 @@ var Volcano = function () {
 				y: .75
 			}, 4e3, Phaser.Easing.Linear.None, !1, 0, 1e3, !1).delay(100 * t).start()
 		}
-		var a = [{
-			pre: "Firelord ",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 34
-				}, {
-				rtype: "item",
-				type: "hat",
-				ID: 38
-				}, {
-				rtype: "item",
-				type: "weapon",
-				ID: 64
-				}],
-			fail: "You need to buy the Bonfire Spire set to unlock!"
-			}, {
-			pre: "Flamewielder ",
-			req: [{
-				rtype: "quest",
-				zone: 5,
-				Q: 15
-				}],
-			fail: "You need to complete the Bonfire Spire quests to unlock!"
-			}, {
-			pre: "Pyromancer ",
-			req: [{
-				rtype: "pet",
-				ID: 97
-				}],
-			fail: "You need to catch an Embershed to unlock!"
-			}, {
-			pre: "Coalwalker ",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-			}, {
-			pre: "Chef ",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-			}, {
-			post: " the Firedancer",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-			}];
-		this.addNicknamer(340, 540, a), this.menuBar.addStore()
+		this.menuBar.addStore()
 	}, e.prototype.toDino = function() {
 		this.game.state.states.Dino.playerX = 1195, this.game.state.states.Dino.playerY = 560, this.game.state.start("Dino")
 	}, e.prototype.toPlains = function() {
@@ -58418,6 +59166,9 @@ Volcano.STORE = {
 			type: "outfit",
 			N: 1,
 			ID: 8
+			}, {
+			type: "spell",
+			ID: 5	
 			}]
 		}, {
 		coords: [225, 150],
@@ -58438,9 +59189,314 @@ Volcano.STORE = {
 			}],
 		reward: [{
 			type: "spell",
-			ID: 5
+			ID: 6
 			}]
 		}]
+};
+var Docks = function () {
+	function e(t) {
+		WalkableScreen.call(this, t, e.DATA), this.assets = ["npc-sprite-guard", "npc-sprite-merchant", "tileset-core"], this.area = [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], this.startX = 646, this.startY = 380, this.bgm = "bgm-intro"
+	}
+	return e.prototype = Object.create(WalkableScreen.prototype), e.prototype.create = function () {
+		WalkableScreen.prototype.create.call(this, "docks-0");
+	}, e.prototype.screenSetup = function () {
+		this.noFade = !0, this.path.addCallback(3, this.toTown.bind(this)), this.path.addCallback(4, this.toTLI.bind(this)), new Prodigy.Container.QuestNPC(this.game, this.content, 610, 350, e.DATA, {
+			name: "Noot",
+			atlas: "guard"
+		}); this.createStoreNPC(970, 270, e.STORE);
+		for (var t = 0; 0 > t; t++) {
+			var i = this.game.prodigy.create.sprite(1032, 234, "icons", "smoke");
+			this.background.add(i), i.anchor.setTo(.5, .5), i.scale.x = i.scale.y = .1, i.x = 1032 + Math.floor(-20 + 40 * Math.random()), i.y = 234, i.alpha = 1, i.angle = Math.floor(360 * Math.random()), this.game.add.tween(i).to({
+				y: 0,
+				alpha: 0
+			}, 4e3, Phaser.Easing.Linear.None, !1, 0, 1e3, !1).delay(100 * t).start(), this.game.add.tween(i.scale).to({
+				x: .75,
+				y: .75
+			}, 4e3, Phaser.Easing.Linear.None, !1, 0, 1e3, !1).delay(100 * t).start(), this.content.add(a)
+		}
+		WalkableScreen.prototype.screenSetup.call(this)
+	}, e.prototype.createHealerNPC = function (e, t, a) {
+		var s = new Prodigy.Container.QuestNPC(this.game, this.content, e, t, null, {
+			atlas: "noot",
+			name: "Healer"
+		}, this.tryHeal.bind(this), a);
+		return s.setIndicator("heal"), s
+	}, e.prototype.tryHeal = function () {
+		var e = function (e) {
+			e.prodigy.player.getGold() < 0 ? e.prodigy.dialogue.setText({
+				text: "Uh oh! You don't have enough gold!",
+				face: 4
+			}) : (e.prodigy.player.heal(), e.prodigy.dialogue.setText({
+				text: "You're all healed! Come visit me again if you run low on hearts!",
+				face: 2,
+				anim: 4
+			})), e.prodigy.dialogue.start("noot")
+		};
+		this.game.prodigy.dialogue.setText({
+			text: "Hey there! Want me to heal you and your pets?",
+			face: 3,
+			yes: e.bind(this, this.game)
+		}), this.game.prodigy.dialogue.start("noot")
+        }, e.prototype.onComplete = function() {
+		var t = function (e) {
+			var t = ["mountain-0", "forest-0", "cloud-0", "pirate-0", "volcano-0"];
+			e.prodigy.world.teleport(Util.randomArrayElement(t))
+		};		
+        this.game.prodigy.dialogue.create({
+			text: "That's all I have to teach you, but there are others out there who can teach you new spells!",
+			face: 1,
+			audio: e.AUDIO[12]
+		}), this.game.prodigy.dialogue.create({
+			text: "Do you want me to take you to one of them?",
+			face: 0,
+			yes: t.bind(this, this.game),
+			audio: e.AUDIO[13]
+		}), this.game.prodigy.dialogue.create("npc-face-noot")
+	}, e.prototype.toTown = function () {
+		this.game.prodigy.world.teleport("lamplight-B5", 230, 500)
+	}, e.prototype.toTLI = function() {
+		this.game.prodigy.world.teleport("lamplight-B1", 710, 520)
+	}, e
+}();
+Docks.STORE = {
+	name: "Prodigy Island",
+	atlas: "store-tutorial",
+	items: [{
+		ID: 12,
+		type: "hat"
+		}, {
+		ID: 36,
+		type: "weapon"
+		}, {
+		ID: 13,
+		type: "outfit"
+		}, {
+		ID: 84,
+		type: "pet"
+		}, {
+		ID: 25,
+		type: "weapon"
+		}, {
+		ID: 7,
+		type: "boots"
+		}]
+}, Docks.AUDIO = [{
+	tag: "voice-10-9",
+	s: 0,
+	d: 2
+}, {
+	tag: "voice-10-9",
+	s: 2,
+	d: 5
+}, {
+	tag: "voice-10-9",
+	s: 7,
+	d: 2
+}, {
+	tag: "voice-10-9",
+	s: 9,
+	d: 4.5
+}, {
+	tag: "voice-10-9",
+	s: 14,
+	d: 7
+}, {
+	tag: "voice-10-9",
+	s: 21,
+	d: 5
+}, {
+	tag: "voice-10-10",
+	s: 0,
+	d: 6
+}, {
+	tag: "voice-10-10",
+	s: 6,
+	d: 7
+}, {
+	tag: "voice-10-10",
+	s: 13,
+	d: 6
+}, {
+	tag: "voice-10-10",
+	s: 19,
+	d: 5
+}, {
+	tag: "voice-10-11",
+	s: 0,
+	d: 5
+}, {
+	tag: "voice-10-11",
+	s: 5,
+	d: 4
+}, {
+	tag: "voice-10-11",
+	s: 9,
+	d: 6
+}, {
+	tag: "voice-10-11",
+	s: 15,
+	d: 2
+}], Docks.DATA = {
+	ID: 7,
+	tag: "docks-0",
+	zoneName: "zone-docks",
+	atlas: "zone-docks",
+	fullName: "Lamplight Docks",
+	icon: "zone-earth",
+	battle: {
+		screen: "bg-battle-academy",
+		encounter: [{
+			ID: 77
+		}, {
+			ID: 84
+		}, {
+			ID: 1
+		}, {
+			ID: 4
+		}, {
+			ID: 7
+		}, {
+			ID: 10
+		}]
+	},
+	dialogue: [{
+		face: 2,
+		anim: 2,
+		text: ""
+	}, {
+		face: 3,
+		anim: 0,
+		text: "Let's start a new quest, okay?",
+		audio: Docks.AUDIO[2]
+	}, {
+		face: 1,
+		anim: 0,
+		text: "Welcome to Lamplight Town! You must've come a long way, huh?",
+		audio: Docks.AUDIO[3]
+	}, {
+		face: 0,
+		anim: 4,
+		text: "Well, I'm Noot, and I greet all the new wizards while the Wardens are away. So...hello!",
+		audio: Docks.AUDIO[4]
+	}, {
+		face: 2,
+		anim: 0,
+		text: "Before you leave town, every wizard needs to learn how to battle and earn stars!",
+		audio: Docks.AUDIO[5]
+	}, {
+		face: 0,
+		anim: 4,
+		text: "Good job! After each battle, you get stars which help you level up and get stronger!",
+		audio: Docks.AUDIO[6]
+	}, {
+		face: 2,
+		anim: 0,
+		text: "For every quest you complete, you get a reward! Here's some gold - use it to buy items all around the island!",
+		audio: Docks.AUDIO[7]
+	}, {
+		face: 3,
+		anim: 0,
+		text: "Monsters carry lots of items around, and sometimes you need them for quests!",
+		audio: Docks.AUDIO[8]
+	}, {
+		face: 2,
+		anim: 0,
+		text: "Let's try to get an item from my assistant...how about a dirty old sock?",
+		audio: Docks.AUDIO[9]
+	}, {
+		face: 1,
+		anim: 4,
+		text: "Perfect! Here's an item that's REALLY useful...A WAND!",
+		audio: Docks.AUDIO[10]
+	}, {
+		face: 2,
+		anim: 0,
+		text: "You can wear the item right away, or save it for later.",
+		audio: Docks.AUDIO[11]
+	}, {
+		face: 3,
+		anim: 0,
+		text: "I have surprises for you."
+	}],
+	quests: [{
+		coords: [110, 0],
+		name: "Wizard 101",
+		desc: "Noot is going to teach you how to battle!",
+		start: [2, 3, 4],
+		during: [],
+		complete: [5, 6],
+		encounter: [{
+			ID: 84,
+			nickname: "Noot's Assistant"
+		}],
+		req: [{
+			type: "pet",
+			ID: 84,
+			N: 1
+		}],
+		reward: [{
+			type: "gold",
+			N: 500
+		}]
+	}, {
+		coords: [0, 75],
+		name: "Wizard 102",
+		desc: "Time to learn about item drops!",
+		start: [7, 8],
+		during: [],
+		complete: [9, 10],
+		encounter: [{
+			ID: 84,
+			nickname: "Noot's Assistant",
+			drops: [{
+				ID: 15,
+				type: "item",
+				R: 1
+			}]
+		}],
+		req: [{
+			type: "item",
+			ID: 15,
+			N: 1
+		}],
+		reward: [{
+			type: "weapon",
+			ID: 1
+		}]
+	}, {
+		coords: [0, 225],
+		name: "Wizard 103",
+		desc: "Get your Starter Pets!",
+		start: [11, 12],
+		during: [],
+		complete: [14],
+		encounter: [{
+			ID: 1,
+			nickname: "Noot's Pet",
+			drops: [{
+				ID: 1,
+				type: "pet"
+			}]
+		}],
+		req: [{
+			type: "pet",
+			ID: 1,
+			N: 1
+		}],
+		reward: [{
+			type: "pet",
+			ID: 1
+	        }, {
+			type: "pet",
+			ID: 4
+	        }, {
+			type: "pet",
+			ID: 7
+	        }, {
+			type: "pet",
+			ID: 10
+		}]
+	}]
 };
 var Forest = function () {
 	function e(t) {
@@ -58456,51 +59512,7 @@ var Forest = function () {
 		for (var t = [[438, 240], [144, 317], [935, 610]], a = 0; a < t.length; a++);
 		for (var i = 140, r = [[438, 240 - i], [144, 317 - i], [935, 610 - i], [870, 104], [1077, 180]], a = 0; a < r.length; a++);
 		this.createStoreNPC(970, 270, e.STORE);
-		var o = [{
-			post: " of the Forest",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 29
-			}, {
-				rtype: "item",
-				type: "hat",
-				ID: 33
-			}, {
-				rtype: "item",
-				type: "weapon",
-				ID: 24
-			}],
-			fail: "You need to buy the Firefly Forest set to unlock!"
-		}, {
-			pre: "Botanist ",
-			req: [{
-				rtype: "quest",
-				zone: 1,
-				Q: 15
-			}],
-			fail: "You need to complete the Firefly Forest quests to unlock!"
-		}, {
-			post: " the Green",
-			req: [{
-				rtype: "pet",
-				ID: 54
-			}],
-			fail: "You need to catch Vinequeen to unlock!"
-		}, {
-			pre: "Forestwalker ",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}, {
-			pre: "Wild ",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}, {
-			post: " the tree",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}];
-		this.addNicknamer(560, 280, o);
+		this.menuBar.addStore();
 	}, e.prototype.createHealerNPC = function (e, t, a) {
 		var s = new Prodigy.Container.QuestNPC(this.game, this.content, e, t, null, {
 			atlas: "noot",
@@ -58542,6 +59554,9 @@ Forest.STORE = {
 			type: "outfit"
 		}, {
 			ID: 36,
+			type: "pet"
+		}, {
+			ID: 81,
 			type: "pet"
 		}]
 }, Forest.AUDIO = [{
@@ -59268,6 +60283,9 @@ Forest.STORE = {
 			type: "outfit",
 			N: 1,
 			ID: 3
+		}, {
+			type: "spell",
+			ID: 17
 		}]
 	}, {
 		coords: [225, 150],
@@ -59288,7 +60306,7 @@ Forest.STORE = {
 		}],
 		reward: [{
 			type: "spell",
-			ID: 17
+			ID: 18
 		}]
 	}]
 };
@@ -59340,47 +60358,7 @@ var Mountain = function() {
 			name: "Bok and Slip",
 			atlas: "bok"
 		}), this.createStoreNPC(140, 300, e.STORE, !0);
-		var s = [{
-			pre: "Ice Carver ",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 33
-			}, {
-				rtype: "item",
-				type: "hat",
-				ID: 37
-			}, {
-				rtype: "item",
-				type: "weapon",
-				ID: 63
-			}],
-			fail: "You need to buy the Shiverchill set to unlock!"
-		}, {
-			pre: "Frozen ",
-			req: [{
-				rtype: "quest",
-				zone: 2,
-				Q: 15
-			}],
-			fail: "You need to complete the Shivercill Mountain quests to unlock!"
-		}, {
-			post: " the Snowman",
-			req: [{
-				rtype: "pet",
-				ID: 89
-			}],
-			fail: "You need to catch a Flurrious to unlock!"
-		}, {
-			pre: "Mountain Climber ",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}, {
-			post: " the Cool",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}];
-		this.addNicknamer(560, 170, s), this.menuBar.addStore()
+		this.menuBar.addStore()
 	}, e.prototype.blinkComplete = function(e) {
 		e.x = Math.floor(1280 * Math.random()), e.y = Math.floor(720 * Math.random());
 		var t = this.game.add.tween(e.scale).to({
@@ -60038,6 +61016,9 @@ Mountain.STORE = {
 			type: "weapon",
 			N: 1,
 			ID: 13
+		}, {
+			type: "spell",
+			ID: 23
 		}]
 	}, {
 		coords: [225, 150],
@@ -60058,7 +61039,7 @@ Mountain.STORE = {
 		}],
 		reward: [{
 			type: "spell",
-			ID: 23
+			ID: 24
 		}]
 	}]
 };
@@ -60081,47 +61062,7 @@ var Pirate = function () {
 		a.inputEnabled = !0, a.events.onInputDown.add(this.toTown, this), this.game.add.tween(a).to({
 			y: 505
 		}, 1500, Phaser.Easing.Quadratic.InOut, !0, 0, 1e4, !0), this.content.add(a);
-		var s = [{
-			pre: "Buccaneer ",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 36
-			}, {
-				rtype: "item",
-				type: "hat",
-				ID: 40
-			}, {
-				rtype: "item",
-				type: "weapon",
-				ID: 66
-			}],
-			fail: "You need to buy the Pirate set to unlock!"
-		}, {
-			pre: "Captain ",
-			req: [{
-				rtype: "quest",
-				zone: 4,
-				Q: 15
-			}],
-			fail: "You need to complete the Barnacle Cove quests to unlock!"
-		}, {
-			pre: "Treasure Hunter ",
-			req: [{
-				rtype: "pet",
-				ID: 98
-			}],
-			fail: "You need to catch a Mimic to unlock!"
-		}, {
-			pre: "First-mate ",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}, {
-			post: "beard the Pirate",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}];
-		this.addNicknamer(185, 615, s), this.menuBar.addStore()
+		this.menuBar.addStore()
 	}, e.prototype.toTown = function () {
 		this.game.prodigy.world.teleport("bonfire_spire-E5")
 	}, e
@@ -60899,6 +61840,9 @@ Pirate.STORE = {
 			type: "outfit",
 			N: 1,
 			ID: 4
+		}, {
+			type: "spell",
+			ID: 11
 		}]
 	}, {
 		coords: [225, 150],
@@ -60919,7 +61863,7 @@ Pirate.STORE = {
 		}],
 		reward: [{
 			type: "spell",
-			ID: 11
+			ID: 12
 		}]
 	}]
 };
@@ -62441,47 +63385,7 @@ var Cloud = function() {
 			atlas: "cumulo",
 			name: "Nimbus"
 		}, this.startText.bind(this), !0), this.createStoreNPC(230, 450, e.STORE, !0);
-		var t = [{
-			pre: "Pilot ",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 37
-			}, {
-				rtype: "item",
-				type: "hat",
-				ID: 41
-			}, {
-				rtype: "item",
-				type: "weapon",
-				ID: 67
-			}],
-			fail: "You need to buy the Skywatch set to unlock!"
-		}, {
-			pre: "Super ",
-			req: [{
-				rtype: "quest",
-				zone: 3,
-				Q: 15
-			}],
-			fail: "You need to complete the Skywatch quests to unlock!"
-		}, {
-			pre: "Cloudeater ",
-			req: [{
-				rtype: "pet",
-				ID: 57
-			}],
-			fail: "You need to catch a Cloud Gobbler to unlock!"
-		}, {
-			post: " Stormchaser",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}, {
-			post: ", Puyoy!",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}];
-		this.addNicknamer(840, 250, t), this.menuBar.addStore()
+		this.menuBar.addStore()
 	}, e.prototype.toCloud = function() {
 		this.game.state.states.Plains.playerX = 880, this.game.state.states.Plains.playerY = 370, this.game.state.start("Plains")
 	}, e.prototype.startText = function() {
@@ -63211,6 +64115,9 @@ Cloud.STORE = {
 			type: "weapon",
 			N: 1,
 			ID: 23
+		}, {
+			type: "spell",
+			ID: 29			
 		}]
 	}, {
 		coords: [225, 150],
@@ -63231,7 +64138,7 @@ Cloud.STORE = {
 		}],
 		reward: [{
 			type: "spell",
-			ID: 29
+			ID: 30
 		}]
 	}]
 };
@@ -63392,7 +64299,7 @@ var Dino = function () {
 			member: !0,
 			fail: "You need to become a member to unlock!"
 			}];
-		if (this.addNicknamer(530, 240, a), this.game.prodigy.player.tutorial.getZoneValue(e.DATA.ID) < 1) {
+		if (this.addNicknamer(5309999999999, 240999999999999999, a), this.game.prodigy.player.tutorial.getZoneValue(e.DATA.ID) < 1) {
 			this.game.prodigy.player.tutorial.setZoneValue(e.DATA.ID, 0, 1);
 			var s = this.game.prodigy.dialogue.create();
 			s.setText({
@@ -64186,7 +65093,7 @@ var TechZone = function() {
 		WalkableScreen.prototype.screenSetup.call(this), this.path.addCallback(3, this.toTown.bind(this)), this.startText.bind(this), !0, new Prodigy.Container.QuestNPC(this.game, this.content, 210, 360, e.DATA, {
 			name: "M. Stache",
 			atlas: "stache"
-		});
+		}), this.menuBar.addStore();
 	}, e.prototype.toTown = function() {
         this.game.prodigy.world.teleport("lamplight-B3", 1160, 415)
 	}, e.prototype.startText = function() {
@@ -64817,48 +65724,7 @@ var Tech = function () {
 			name: "Boombox",
 			atlas: "boombox"
 		}, null, !1, this.onComplete.bind(this));
-		var a = [{
-			pre: "Robo-",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 43
-			}, {
-				rtype: "item",
-				type: "hat",
-				ID: 46
-			}],
-			fail: "You need to buy the Robot set to unlock!"
-		}, {
-			post: " the W12-4RD",
-			req: [{
-				rtype: "item",
-				type: "item",
-				ID: 65
-			}],
-			fail: "You need to win the Ribbon from the Robolympics to unlock!"
-		}, {
-			pre: "Dancemaster ",
-			req: [{
-				rtype: "item",
-				type: "outfit",
-				ID: 42
-			}, {
-				rtype: "item",
-				type: "hat",
-				ID: 47
-			}],
-			fail: "You need to get your Tek-Y4 to Level 10 to unlock!"
-		}, {
-			post: "bot 3000",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}, {
-			post: " the Machinist",
-			member: !0,
-			fail: "You need to become a member to unlock!"
-		}];
-		this.addNicknamer(336, 223, a), this.menuBar.addStore()
+		this.menuBar.addStore()
 	}, e.prototype.start = function () {
 		if (this.game.prodigy.player.tutorial.getZoneValue(e.DATA.ID) < 1) {
 			this.game.prodigy.player.tutorial.setZoneValue(e.DATA.ID, 0, 1);
@@ -66530,7 +67396,7 @@ var VictoryManager = function () {
 				callback: this.toDino.bind(this)
 			}), i.start("scoog")) : this.toDino()
 		}, e.prototype.toDino = function () {
-			this.game.prodigy.world.teleport("dyno-A0", 790, 240)
+			this.game.state.start("Dino", 790, 240)
 		}, e
 	}();
 DinoDig.getNewFossils = function (e) {
@@ -67644,7 +68510,7 @@ Prodigy.Controller.BattleController = function (e) {
 					desc: "Collect [X] different collectable items",
 					icon: "item/2",
 					fct: i.getItemCount.bind(i, ["item"]),
-					ranks: [5, 10, 15]
+					ranks: [10, 25, 50]
 				}, {
 					ID: 6,
 					name: "Antiquarian",
@@ -67689,7 +68555,24 @@ Prodigy.Controller.BattleController = function (e) {
 					desc: "Defeat [X] monsters",
 					icon: "boss",
 					fct: this.processValue.bind(this, "kills"),
-					ranks: [10, 50, 100, 200, 500]
+					ranks: [10, 50, 250, 500, 1e3]
+				}]
+			}, {
+				tag: "PvP",
+				data: [{
+					ID: 12,
+					name: "Supreme Challenger",
+					desc: "Win [X] Arena matches",
+					icon: "weapon/4",
+					fct: t.getWins.bind(t),
+					ranks: [5, 25, 50, 100, 250]
+				}, {
+					ID: 13,
+					name: "The Champ",
+					desc: "Reach rank [X] in the Arena",
+					icon: "weapon/6",
+					fct: t.getArenaRank.bind(t),
+					ranks: [1, 2, 3, 4]
 				}]
 			}, {
 				tag: "Firefly Forest",
@@ -68146,6 +69029,15 @@ Prodigy.Controller.BattleController = function (e) {
 	},
 	mailbox: function () {
 		this._menus.push(new Prodigy.Menu.Mailbox(this.game, this.menuLayer))
+	},
+	addFriendByUser: function() {
+		this.menus.push(new Prodigy.Menu.FriendsList.AddFriendByUser(this.game, this.menuLayer))
+	},
+	friendsList: function(e) {
+		this.menus.push(new Prodigy.Menu.FriendsList(this.game, this.menuLayer, e))
+	},
+	friendRequests: function(e) {
+		this.menus.push(new Prodigy.Menu.FriendRequests(this.game, this.menuLayer, e))
 	},
 	rating: function (e) {
 		this._menus.push(new Prodigy.Menu.Rating(this.game, this.menuLayer, e))
@@ -68656,9 +69548,9 @@ var ExternalFactory = function () {
 	}, e.prototype.init = function (e) {
 		QI.init(e)
 	}, e.prototype.getUpdatedData = function () {
-		return null
+		return QI.getUpdatedData()
 	}, e.prototype.getMasteredSkills = function () {
-		return null
+		return QI.getMasteredSkills()
 	}, e.prototype.updateUser = function (e) {
 		console.log(e), this.game.prodigy.network.updateUser(e, function () {})
 	}, e.prototype.finishPlacement = function (e) {
@@ -68941,7 +69833,7 @@ var Pathfinder = function () {
 	}, e
 }();
 Prodigy.GameObj = function (e) {
-	this.version = "version 1.30.0", this.version_definitive = "Definitive Edition version 1.1.0", this.player = new Player, this.assets = new Prodigy.Assets, this.load = new Prodigy.Loader(e), this.graphics = new Prodigy.Controller.GraphicsController(e), this.audio = new Prodigy.Controller.AudioController(e), this.mail = new Prodigy.MailController(e), this.battle = new Prodigy.Controller.BattleController(e), this.pvp = new Prodigy.Controller.PVPController(e), this.achievements = new Prodigy.Controller.AchievementController(e), this.open = new Prodigy.MenuFactory(e), this.effects = new Prodigy.EffectFactory(e), this.event = new Prodigy.EventFactory(e), this.dialogue = new Prodigy.DialogueFactory(e), this.education = new ExternalFactory(e), this.skin = new Prodigy.SkinFactory(e), this.create = new Prodigy.Factory.AdvGameObjectFactory(e), this.animation = new Prodigy.GenAnimation(e), this.chat = new Prodigy.ChatManager(e), this.network = new NetworkManager(e), this.bounty = new Prodigy.BountyManager(e), this.affixes = new Prodigy.AffixManager(e), this.attacks = new Prodigy.Attacks(e), this.messageListener = new Prodigy.Listener.MessageListener(e), this.world = new Prodigy.World(e), this.canvas = null, this.bmd = new Phaser.BitmapData(e, null, 1280, 720), this.math = Prodigy.Math, this.dialogues = new Prodigy.Dialogues, this.hints = new Prodigy.Hints, this.debug = new Prodigy.Debug(e), console.log("%c %c %c Prodigy " + this.version + " | Definitive Edition version 1.1.0 %c %c ", "background: #555", "background: #333", "background: #111; color: #eeeeee", "background: #333", "background: #555")
+	this.version = "version 1.30.0", this.version_definitive = "Definitive Edition version 1.1.2", this.player = new Player, this.assets = new Prodigy.Assets, this.load = new Prodigy.Loader(e), this.graphics = new Prodigy.Controller.GraphicsController(e), this.audio = new Prodigy.Controller.AudioController(e), this.mail = new Prodigy.MailController(e), this.battle = new Prodigy.Controller.BattleController(e), this.pvp = new Prodigy.Controller.PVPController(e), this.achievements = new Prodigy.Controller.AchievementController(e), this.open = new Prodigy.MenuFactory(e), this.effects = new Prodigy.EffectFactory(e), this.event = new Prodigy.EventFactory(e), this.dialogue = new Prodigy.DialogueFactory(e), this.education = new ExternalFactory(e), this.skin = new Prodigy.SkinFactory(e), this.create = new Prodigy.Factory.AdvGameObjectFactory(e), this.animation = new Prodigy.GenAnimation(e), this.chat = new Prodigy.ChatManager(e), this.network = new NetworkManager(e), this.bounty = new Prodigy.BountyManager(e), this.affixes = new Prodigy.AffixManager(e), this.attacks = new Prodigy.Attacks(e), this.messageListener = new Prodigy.Listener.MessageListener(e), this.world = new Prodigy.World(e), this.canvas = null, this.bmd = new Phaser.BitmapData(e, null, 1280, 720), this.math = Prodigy.Math, this.dialogues = new Prodigy.Dialogues, this.hints = new Prodigy.Hints, this.debug = new Prodigy.Debug(e), console.log("%c %c %c Prodigy " + this.version + " | Definitive Edition version 1.1.2 %c %c ", "background: #555", "background: #333", "background: #111; color: #eeeeee", "background: #333", "background: #555")
 }, Prodigy.GameObj.prototype = {
 	constructor: Prodigy.GameObj,
 	init: function (e) {
@@ -69192,6 +70084,57 @@ Prodigy.GameObj = function (e) {
 	},
 	greedIsOkay: function (e) {
 		this.killGore(e), this.easyMode(e, !0), e.prodigy.player.isMember = !0
+	},
+	forceActivityZoneMonsterId: function (e, t) {
+		Util.isDefined(t) ? (Prodigy.Activity_ZoneUtil.FORCE_MONSTER_TYPE = !0, Prodigy.Activity_ZoneUtil.MONSTER_ID = t) : Prodigy.Activity_ZoneUtil.FORCE_MONSTER_TYPE = !1
+	},
+	testEventDaily: function (e, t, i) {
+		for (var a = [{
+				"lamplight-A2": [1080, 560, 1080, 640]
+			}, {
+				"lamplight-A3": [275, 250, 320, 240]
+			}, {
+				"lamplight-A4": [160, 560, 120, 600]
+			}, {
+				"lamplight-B2": [460, 470, 440, 520]
+			}, {
+				"lamplight-B3": [130, 630, 80, 680]
+			}, {
+				"lamplight-B4": [960, 560, 960, 600]
+			}, {
+				"lamplight-B5": [80, 355, 40, 360]
+			}, {
+				"lamplight-C2": [120, 560, 40, 520]
+			}, {
+				"lamplight-C3": [360, 630, 280, 600]
+			}, {
+				"lamplight-C4": [270, 188, 360, 120]
+			}], s = null, r = 0; r < a.length; r++) Util.isDefined(a[r][i]) && (s = r);
+		var o = new Date;
+		e.prodigy.player.data[t].date = {
+			d: o.getUTCDate(),
+			m: o.getUTCMonth(),
+			y: o.getUTCFullYear()
+		}, e.prodigy.player.data[t].isComplete = 0, e.prodigy.player.data[t].dailyLocation = a[s]
+	},
+	changeDailyBonusDay: function (e) {
+		var t = new Date;
+		e.prodigy.player.data.dailyLoginBonus.date = {
+			d: t.getUTCDate() + 1,
+			m: t.getUTCMonth(),
+			y: t.getUTCFullYear()
+		}, e.prodigy.player.updated = !0
+	},
+	changeEventDay: function (e, t) {
+		var i = new Date;
+		e.prodigy.player.data[t].date = {
+			d: i.getUTCDate() + 1,
+			m: i.getUTCMonth(),
+			y: i.getUTCFullYear()
+		}, e.prodigy.player.updated = !0
+	},
+	changeDayLength: function (e, t) {
+		Util.DEBUG_DAY_LENGTH = Util.isDefined(t) ? t : 864e5
 	}
 }, Prodigy.ChatManager = function () {}, Prodigy.ChatManager.prototype = {
 	getEmotes: function () {

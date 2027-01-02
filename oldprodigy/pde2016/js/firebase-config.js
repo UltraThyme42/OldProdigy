@@ -1,15 +1,15 @@
-// Prodigy Rewritten — Firebase client config for the "classdigy" project.
+// pde2016 — Firebase client config for the "Definitive Edition" project.
 // This is a client-side web config, NOT a secret: Firestore security rules are
 // what restrict reads/writes to the owning user (players/{uid}, saves/{uid}).
 // Multiplayer relay (new in this fork). Deployed on Render, see render.yaml
 // in the repo root and server/README.md.
-//   Primary: "https://classidigy.xdijd.fyi/"
-//   Fallback: "https://old-prodigy-relay.onrender.com/"
+//   Primary: "https://pde2016.onrender.com/"
+//   Fallback: "https://pde2016.onrender.com/"
 //   Local dev (server/ running): "http://127.0.0.1:3100/"
 // For local development, swap in the local URL instead.
-// Smart relay resolution: try classidigy.xdijd.fyi first; if it's not working, fall back to the Render relay.
+// Smart relay resolution: try https://pde2016.onrender.com/ first; if it's not working, fall back to the Render relay.
 (function () {
-	var primary = "https://classidigy.xdijd.fyi/";
+	var primary = "https://pde2016.onrender.com/";
 	var fallback = "https://pde2016.onrender.com/";
 	var local = "http://127.0.0.1:3100/";
 
@@ -26,7 +26,7 @@
 		}
 	} else {
 		// Production: use online relays, never the local relay.
-		// Online: prefer classidigy.xdijd.fyi; if it's not working, fall back to the Render relay.
+		// Online: prefer pde2016.onrender.com/; if it's not working, fall back to the Render relay.
 		var chosen = primary;
 		try {
 			var xhr = new XMLHttpRequest();
