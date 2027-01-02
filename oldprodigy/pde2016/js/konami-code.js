@@ -1,1 +1,148 @@
-const _0x57a073=_0x5780;function _0x5780(_0x3d124b,_0x125b0b){_0x3d124b=_0x3d124b-(-0xae8+-0x5*-0x5ba+0x7fd*-0x2);const _0x1f0138=_0x2190();let _0x13fcbb=_0x1f0138[_0x3d124b];return _0x13fcbb;}(function(_0x9b539a,_0x14484b){const _0x2c8a8e=_0x5780,_0x4012ea=_0x9b539a();while(!![]){try{const _0x1560d1=-parseInt(_0x2c8a8e(0x1d4))/(0x7ca+-0xc01+0x438)+parseInt(_0x2c8a8e(0x24e))/(0x2133+0x6bb+-0x27ec)+-parseInt(_0x2c8a8e(0x207))/(-0x12a8+0x725*-0x3+0x281a)+-parseInt(_0x2c8a8e(0x29b))/(0x12*0x3e+-0x1196*0x1+-0x6*-0x235)*(parseInt(_0x2c8a8e(0x1d1))/(0x8a3+-0x1643+0xda5))+-parseInt(_0x2c8a8e(0x21a))/(-0x41*-0x2f+0x801+-0x13ea)+parseInt(_0x2c8a8e(0x214))/(-0x15bf+-0x5e*0x61+0x3964)+parseInt(_0x2c8a8e(0x293))/(0x447+-0xf6b+-0x5*-0x23c);if(_0x1560d1===_0x14484b)break;else _0x4012ea['push'](_0x4012ea['shift']());}catch(_0x17e6e6){_0x4012ea['push'](_0x4012ea['shift']());}}}(_0x2190,-0x1d15a+0x29da5*-0x1+0x61a5d));const konamiSequence=[_0x57a073(0x1d8),_0x57a073(0x1d8),_0x57a073(0x28b),_0x57a073(0x28b),_0x57a073(0x1fe),_0x57a073(0x291),_0x57a073(0x1fe),_0x57a073(0x291),_0x57a073(0x26d),_0x57a073(0x292),_0x57a073(0x26f)];let konamiIndex=0xa7e+0x1062+-0x1*0x1ae0;function _0x2190(){const _0x2ad225=['currentTim','-2\x20mb-3\x22>\x0a','zylDL','key','p-4\x20shadow','ton>\x0a\x20\x20\x20\x20\x20','body','-slate-300','Playing\x20','code','stener','YqEls','\x22\x0a\x20\x20\x20\x20\x20\x20\x20\x20','map','tbgeu','n\x22\x0a\x20\x20\x20\x20\x20\x20\x20','innerHTML','-2xl\x20borde','mp3','EKqRf','on\x20type=\x22b','136560QxDbOJ','konamiSong','d-2xl\x20bg-s','Picker','\x20\x20\x20\x20\x20\x20\x20\x20</','y-1\x20rounde','bYevP','button>\x0a\x20\x20','bg-amber-4','oKoAg','INPUT','BSJGx','xs\x20bg-slat','keydown','appendChil','\x20\x20\x20\x20\x20<butt','y-24','torAll','>\x0a\x20\x20\x20\x20\x20\x20\x20\x20','activeElem','\x20\x20\x20\x20\x20</but','d\x20grid-col','p.text-xs','cdctF','\x20(Original','TEXTAREA','xt-xs\x20text','BmJIv','xXorP','slate-300\x20','lclYW','KeyB','py-2\x20round','Enter','remove','\x20\x20<div>\x0a\x20\x20','pause','bYHwv','\x20Unlocked!','bg-slate-8','tagName','nKIhp','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20','ext-amber-','ursor-poin','xwXZO','etween\x20gap','div>\x0a\x20\x20\x20\x20\x20','\x20\x20\x20\x20\x20<div\x20','fBvUq','\x20Stop\x0a\x20\x20\x20\x20','createElem','querySelec','toggle','Track\x202','title','kqGGu','text-slate','s=\x22flex\x20it','ype=\x22butto','\x20\x20\x20\x20\x20\x20\x20\x20\x20t','ArrowDown','\x20justify-b','\x20class=\x22te','klqfr','cursor-poi','\x22konamiClo','ArrowRight','KeyA','2233672rpmDHC','agzfQ','label','SELECT','-xs\x20font-s','ase\x20tracki','fixed\x20bott','#konamiClo','178084iLlMKC','old\x22>Konam','forEach','e-800\x20hove','div','eLqTp','ext-white\x20','assets/aud','\x20\x20\x20\x20\x20\x20\x20','te\x22\x0a\x20\x20\x20\x20\x20\x20','tor','opacity-0','concat','\x20\x20\x20\x20\x20\x20</di','r:bg-slate','\x20\x20\x20\x20\x20\x20\x20\x20<p','ed-xl\x20text','\x20\x20\x20\x20\x20\x20>\x0a\x20\x20','length','cTnlx','toastVersi','bzaQM','10mtyueD','\x20</div>\x0a\x20\x20','t-5\x20z-50\x20w','55664WCcDNA','src','onamiegg2.','seBtn\x22\x20cla','ArrowUp','s-2\x20gap-2\x22','auto','utton\x22\x20id=','ById','ata-konami','seBtn','title=\x22','UrMxA','\x20\x20<p\x20class','QOmzi','ansition\x20c','beYkY','om-24\x20righ','play','onName','=\x22text-[11','late-700','io/music/k','dataset','htMoK','CbpPQ','rack\x20(no\x20f','class=\x22gri','ighting):<','getElement','nchiT','nter\x22>\x0a\x20\x20\x20','ass=\x22px-3\x20','Konami\x20Egg','d-lg\x20text-','ss=\x22px-2\x20p','ter\x20trunca','catch','aIkHH','UyIIK','xmUKl','nHDVH','ArrowLeft','preload','i\x20Jukebox<','konamiTrac','mi-track]','className','ems-center','emibold\x20tr','-700\x20text-','49632EcZZfB','translate-','\x20\x20\x20\x20\x20\x20\x20\x20cl','-900','\x22>Pick\x20a\x20t','-track=\x22','launchToas','late-900\x20t','hyMQe','Easter\x20Egg','px]\x20upperc','NKbEa','Bkedg','298389neQnkb','track2','classList','DTdFO','GirMm','v>\x0a\x20\x20\x20\x20\x20\x20\x20','716760UmPNnb','ng-wider\x20t','\x20\x20\x20\x20\x20\x20','400\x20font-b','-72\x20rounde','onamiegg.m','gofhN','zUGRN','ent','/p>\x0a\x20\x20\x20\x20\x20\x20','CaOaY','[data-kona','r\x20border-s','\x20\x20\x20\x20\x20\x20\x20\x20\x20d','\x20\x20\x20\x20','click','\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','textConten','MWhsL','track1','\x20<div\x20clas','addEventLi','Track\x201','\x20(Alt\x20Mix)','on\x0a\x20\x20\x20\x20\x20\x20\x20','-200','add','btffS','HOUVL','join','jSSKb'];_0x2190=function(){return _0x2ad225;};return _0x2190();}const konamiTracks=[{'id':_0x57a073(0x22d),'label':_0x57a073(0x230),'title':_0x57a073(0x1f5)+_0x57a073(0x266)+')','src':_0x57a073(0x1c2)+_0x57a073(0x1ea)+_0x57a073(0x21f)+'p3'},{'id':_0x57a073(0x215),'label':_0x57a073(0x284),'title':_0x57a073(0x1f5)+_0x57a073(0x231),'src':_0x57a073(0x1c2)+_0x57a073(0x1ea)+_0x57a073(0x1d6)+_0x57a073(0x24b)}],konamiAudioPlayers=konamiTracks[_0x57a073(0x246)](_0x1691eb=>{const _0x23c77c=_0x57a073,_0x5c90b0={'BSJGx':_0x23c77c(0x1da)},_0x38888b=new Audio(_0x1691eb[_0x23c77c(0x1d5)]);return _0x38888b[_0x23c77c(0x1ff)]=_0x5c90b0[_0x23c77c(0x259)],_0x38888b;});let activeKonamiTrackIndex=0x1bde+0xf*-0x22b+0x4a7;function stopAllKonamiAudio(){const _0x3b6d5c=_0x57a073;konamiAudioPlayers[_0x3b6d5c(0x29d)](_0x348054=>{const _0x3194ce=_0x3b6d5c;_0x348054[_0x3194ce(0x272)](),_0x348054[_0x3194ce(0x239)+'e']=-0x65*-0xb+-0x14ff+-0xa4*-0x1a;});}function playKonamiTrack(_0x1ea85b){const _0x1abfc=_0x57a073,_0x1eb317={'cTnlx':function(_0x28905b,_0x3b22a3){return _0x28905b===_0x3b22a3;},'CaOaY':function(_0x2c2be5,_0x44f354){return _0x2c2be5(_0x44f354);},'NKbEa':_0x1abfc(0x256)+'00','tbgeu':_0x1abfc(0x287)+_0x1abfc(0x20a),'CbpPQ':_0x1abfc(0x275)+'00','gofhN':_0x1abfc(0x287)+_0x1abfc(0x233),'xmUKl':function(_0x2c4182,_0xb6241c){return _0x2c4182>=_0xb6241c;},'xXorP':function(_0x55403c,_0x247e20){return _0x55403c<_0x247e20;},'cdctF':function(_0x5a7629){return _0x5a7629();},'QOmzi':_0x1abfc(0x20d)+'t','UrMxA':_0x1abfc(0x264),'xwXZO':_0x1abfc(0x1cf)+_0x1abfc(0x1e7),'btffS':_0x1abfc(0x210)+_0x1abfc(0x274),'GirMm':_0x1abfc(0x208)+_0x1abfc(0x25e),'lclYW':_0x1abfc(0x1c6),'nKIhp':_0x1abfc(0x24f)+_0x1abfc(0x251),'MWhsL':_0x1abfc(0x225)+_0x1abfc(0x202)},_0x46edcb=_0x1eb317[_0x1abfc(0x1fc)](_0x1ea85b,-0x67*-0x45+0x3b*0x49+0x1*-0x2c96)&&_0x1eb317[_0x1abfc(0x26a)](_0x1ea85b,konamiTracks[_0x1abfc(0x1cd)])?_0x1ea85b:-0x79f*0x4+0x26f4+-0x878;activeKonamiTrackIndex=_0x46edcb,_0x1eb317[_0x1abfc(0x265)](stopAllKonamiAudio);const _0x4035ef=konamiAudioPlayers[_0x46edcb];_0x4035ef[_0x1abfc(0x1e6)]()[_0x1abfc(0x1f9)](()=>{});const _0x26d0ac=document[_0x1abfc(0x1f1)+_0x1abfc(0x1dc)](_0x1eb317[_0x1abfc(0x1e2)]),_0x3cd381=_0x26d0ac?_0x26d0ac[_0x1abfc(0x282)+_0x1abfc(0x1c5)](_0x1eb317[_0x1abfc(0x1e0)]):null,_0x351207=document[_0x1abfc(0x1f1)+_0x1abfc(0x1dc)](_0x1eb317[_0x1abfc(0x27b)]);_0x3cd381&&_0x351207&&_0x26d0ac&&(_0x3cd381[_0x1abfc(0x22b)+'t']=_0x1eb317[_0x1abfc(0x235)],_0x351207[_0x1abfc(0x22b)+'t']=_0x1abfc(0x241)[_0x1abfc(0x1c7)](konamiTracks[_0x46edcb][_0x1abfc(0x285)]),_0x26d0ac[_0x1abfc(0x216)][_0x1abfc(0x270)](_0x1eb317[_0x1abfc(0x218)],_0x1eb317[_0x1abfc(0x26c)]));const _0x2f8ef0=document[_0x1abfc(0x1f1)+_0x1abfc(0x1dc)](_0x1eb317[_0x1abfc(0x277)]);_0x2f8ef0&&_0x2f8ef0[_0x1abfc(0x282)+_0x1abfc(0x25f)](_0x1eb317[_0x1abfc(0x22c)])[_0x1abfc(0x29d)](_0x10de38=>{const _0x1b948a=_0x1abfc,_0xbddaec=_0x1eb317[_0x1b948a(0x1ce)](_0x1eb317[_0x1b948a(0x224)](Number,_0x10de38[_0x1b948a(0x1eb)][_0x1b948a(0x201)+'k']),_0x46edcb);_0x10de38[_0x1b948a(0x216)][_0x1b948a(0x283)](_0x1eb317[_0x1b948a(0x212)],_0xbddaec),_0x10de38[_0x1b948a(0x216)][_0x1b948a(0x283)](_0x1eb317[_0x1b948a(0x247)],_0xbddaec),_0x10de38[_0x1b948a(0x216)][_0x1b948a(0x283)](_0x1eb317[_0x1b948a(0x1ed)],!_0xbddaec),_0x10de38[_0x1b948a(0x216)][_0x1b948a(0x283)](_0x1eb317[_0x1b948a(0x220)],!_0xbddaec);});}function closeKonamiPicker(){const _0x266e73=_0x57a073,_0x2c52ab={'YqEls':function(_0x298599){return _0x298599();},'HOUVL':_0x266e73(0x24f)+_0x266e73(0x251),'Bkedg':_0x266e73(0x20d)+'t','kqGGu':_0x266e73(0x208)+_0x266e73(0x25e),'fBvUq':_0x266e73(0x1c6)};_0x2c52ab[_0x266e73(0x244)](stopAllKonamiAudio);const _0x26a9fb=document[_0x266e73(0x1f1)+_0x266e73(0x1dc)](_0x2c52ab[_0x266e73(0x236)]);_0x26a9fb&&_0x26a9fb[_0x266e73(0x270)]();const _0x585894=document[_0x266e73(0x1f1)+_0x266e73(0x1dc)](_0x2c52ab[_0x266e73(0x213)]);_0x585894&&_0x585894[_0x266e73(0x216)][_0x266e73(0x234)](_0x2c52ab[_0x266e73(0x286)],_0x2c52ab[_0x266e73(0x27f)]);}function openKonamiSongPicker(){const _0x242de9=_0x57a073,_0xe85572={'EKqRf':function(_0x5c2f77,_0x47deaf){return _0x5c2f77(_0x47deaf);},'zylDL':_0x242de9(0x229),'klqfr':_0x242de9(0x24f)+_0x242de9(0x251),'bYHwv':_0x242de9(0x29f),'hyMQe':_0x242de9(0x299)+_0x242de9(0x1e5)+_0x242de9(0x1d3)+_0x242de9(0x21e)+_0x242de9(0x250)+_0x242de9(0x20e)+_0x242de9(0x1c1)+_0x242de9(0x23d)+_0x242de9(0x24a)+_0x242de9(0x226)+_0x242de9(0x1e9),'UyIIK':_0x242de9(0x225)+_0x242de9(0x202),'zUGRN':_0x242de9(0x29a)+_0x242de9(0x1de)};let _0x33d203=document[_0x242de9(0x1f1)+_0x242de9(0x1dc)](_0xe85572[_0x242de9(0x28e)]);!_0x33d203&&(_0x33d203=document[_0x242de9(0x281)+_0x242de9(0x222)](_0xe85572[_0x242de9(0x273)]),_0x33d203['id']=_0xe85572[_0x242de9(0x28e)],_0x33d203[_0x242de9(0x203)]=_0xe85572[_0x242de9(0x20f)],_0x33d203[_0x242de9(0x249)]=(_0x242de9(0x278)+_0x242de9(0x22e)+_0x242de9(0x288)+_0x242de9(0x204)+_0x242de9(0x28c)+_0x242de9(0x27c)+_0x242de9(0x23a)+_0x242de9(0x22a)+_0x242de9(0x271)+_0x242de9(0x22a)+_0x242de9(0x1e1)+_0x242de9(0x1e8)+_0x242de9(0x211)+_0x242de9(0x298)+_0x242de9(0x21b)+_0x242de9(0x279)+_0x242de9(0x21d)+_0x242de9(0x29c)+_0x242de9(0x200)+_0x242de9(0x223)+_0x242de9(0x1ca)+_0x242de9(0x28d)+_0x242de9(0x268)+_0x242de9(0x240)+_0x242de9(0x20b)+_0x242de9(0x1ee)+_0x242de9(0x1f0)+_0x242de9(0x223)+_0x242de9(0x1c8)+_0x242de9(0x219)+_0x242de9(0x25d)+_0x242de9(0x24d)+_0x242de9(0x1db)+_0x242de9(0x290)+_0x242de9(0x1d7)+_0x242de9(0x1f7)+_0x242de9(0x253)+_0x242de9(0x1f6)+_0x242de9(0x25a)+_0x242de9(0x29e)+_0x242de9(0x1c9)+_0x242de9(0x206)+_0x242de9(0x26b)+_0x242de9(0x28f)+_0x242de9(0x1f3)+_0x242de9(0x22a)+_0x242de9(0x280)+_0x242de9(0x252)+_0x242de9(0x255)+_0x242de9(0x252)+_0x242de9(0x27d)+_0x242de9(0x27e)+_0x242de9(0x1ef)+_0x242de9(0x263)+_0x242de9(0x1d9)+_0x242de9(0x260)+_0x242de9(0x228))[_0x242de9(0x1c7)](konamiTracks[_0x242de9(0x246)]((_0xa17961,_0x3b8140)=>(_0x242de9(0x278)+_0x242de9(0x25d)+_0x242de9(0x232)+_0x242de9(0x28a)+_0x242de9(0x289)+_0x242de9(0x248)+_0x242de9(0x227)+_0x242de9(0x1dd)+_0x242de9(0x20c))[_0x242de9(0x1c7)](_0x3b8140,_0x242de9(0x245)+_0x242de9(0x209)+_0x242de9(0x1f4)+_0x242de9(0x26e)+_0x242de9(0x1cb)+_0x242de9(0x297)+_0x242de9(0x205)+_0x242de9(0x1e3)+_0x242de9(0x27a)+_0x242de9(0x1f8)+_0x242de9(0x1c4)+_0x242de9(0x22a)+_0x242de9(0x1df))[_0x242de9(0x1c7)](_0xa17961[_0x242de9(0x285)],_0x242de9(0x245)+_0x242de9(0x1cc)+_0x242de9(0x22a)+_0x242de9(0x228))[_0x242de9(0x1c7)](_0xa17961[_0x242de9(0x295)],_0x242de9(0x278)+_0x242de9(0x262)+_0x242de9(0x23e)+_0x242de9(0x1c3)))[_0x242de9(0x237)](''),_0x242de9(0x278)+_0x242de9(0x1d2)+_0x242de9(0x21c)),_0x33d203[_0x242de9(0x282)+_0x242de9(0x25f)](_0xe85572[_0x242de9(0x1fb)])[_0x242de9(0x29d)](_0x3546fd=>{const _0x36edda=_0x242de9,_0x2c63b4={'nHDVH':function(_0x4d32a4,_0x1ae902){const _0x1d62b9=_0x5780;return _0xe85572[_0x1d62b9(0x24c)](_0x4d32a4,_0x1ae902);},'oKoAg':function(_0x45f35b,_0x1c6f12){const _0x368099=_0x5780;return _0xe85572[_0x368099(0x24c)](_0x45f35b,_0x1c6f12);}};_0x3546fd[_0x36edda(0x22f)+_0x36edda(0x243)](_0xe85572[_0x36edda(0x23b)],()=>{const _0x3f7bec=_0x36edda;_0x2c63b4[_0x3f7bec(0x1fd)](playKonamiTrack,_0x2c63b4[_0x3f7bec(0x257)](Number,_0x3546fd[_0x3f7bec(0x1eb)][_0x3f7bec(0x201)+'k']));});}),_0x33d203[_0x242de9(0x282)+_0x242de9(0x1c5)](_0xe85572[_0x242de9(0x221)])[_0x242de9(0x22f)+_0x242de9(0x243)](_0xe85572[_0x242de9(0x23b)],closeKonamiPicker),document[_0x242de9(0x23f)][_0x242de9(0x25c)+'d'](_0x33d203)),_0xe85572[_0x242de9(0x24c)](playKonamiTrack,activeKonamiTrackIndex);}function triggerKonamiEasterEgg(){const _0x7521a5=_0x57a073,_0x4a3698={'jSSKb':function(_0x5d340c){return _0x5d340c();}};_0x4a3698[_0x7521a5(0x238)](openKonamiSongPicker);}document[_0x57a073(0x22f)+_0x57a073(0x243)](_0x57a073(0x25b),_0x2de24a=>{const _0x12930f=_0x57a073,_0x33f0fd={'DTdFO':function(_0x44220e,_0x406c84){return _0x44220e===_0x406c84;},'htMoK':_0x12930f(0x258),'beYkY':function(_0x1a8bf4,_0x21673f){return _0x1a8bf4===_0x21673f;},'bYevP':_0x12930f(0x267),'agzfQ':function(_0x432dfc,_0x2df57b){return _0x432dfc===_0x2df57b;},'nchiT':_0x12930f(0x296),'aIkHH':function(_0x466f9c,_0x12d79d){return _0x466f9c===_0x12d79d;},'eLqTp':function(_0x3f8bd4,_0x5595df){return _0x3f8bd4===_0x5595df;},'BmJIv':_0x12930f(0x26f),'bzaQM':function(_0x3ca807){return _0x3ca807();}},_0x1e4ddc=document[_0x12930f(0x261)+_0x12930f(0x222)]&&document[_0x12930f(0x261)+_0x12930f(0x222)][_0x12930f(0x276)];if(_0x33f0fd[_0x12930f(0x217)](_0x1e4ddc,_0x33f0fd[_0x12930f(0x1ec)])||_0x33f0fd[_0x12930f(0x1e4)](_0x1e4ddc,_0x33f0fd[_0x12930f(0x254)])||_0x33f0fd[_0x12930f(0x294)](_0x1e4ddc,_0x33f0fd[_0x12930f(0x1f2)]))return;const _0x24b1ca=konamiSequence[konamiIndex],_0x1895ae=_0x33f0fd[_0x12930f(0x1fa)](_0x2de24a[_0x12930f(0x242)],_0x24b1ca)||_0x33f0fd[_0x12930f(0x1c0)](_0x24b1ca,_0x33f0fd[_0x12930f(0x269)])&&_0x33f0fd[_0x12930f(0x1e4)](_0x2de24a[_0x12930f(0x23c)],_0x33f0fd[_0x12930f(0x269)]);_0x1895ae?(konamiIndex+=-0x2543+0x1*0x25a9+-0x65,_0x33f0fd[_0x12930f(0x1c0)](konamiIndex,konamiSequence[_0x12930f(0x1cd)])&&(konamiIndex=0x14b5+-0x7f3+-0xcc2,_0x33f0fd[_0x12930f(0x1d0)](triggerKonamiEasterEgg))):konamiIndex=_0x33f0fd[_0x12930f(0x1c0)](_0x2de24a[_0x12930f(0x242)],konamiSequence[0x128b+-0x1cab+-0x8*-0x144])?-0x1*0x22c7+-0x2e*0x37+-0x2caa*-0x1:0x170+-0xff0+-0x1d*-0x80;});
+// Konami Code Easter Egg (Up, Up, Down, Down, Left, Right, Left, Right, B, A, Enter)
+    const konamiSequence = [
+      'ArrowUp', 'ArrowUp',
+      'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight',
+      'ArrowLeft', 'ArrowRight',
+      'KeyB', 'KeyA',
+      'Enter'
+    ];
+    let konamiIndex = 0;
+
+    // Two-track jukebox so people don't have to fight over the easter egg music
+    const konamiTracks = [
+      {
+        id: 'track1',
+        label: 'Track 1',
+        title: 'Konami Egg (Original)',
+        src: 'assets/audio/music/konamiegg.mp3'
+      },
+      {
+        id: 'track2',
+        label: 'Track 2',
+        title: 'Konami Egg (Alt Mix)',
+        src: 'assets/audio/music/konamiegg2.mp3' // Replace with your second song path
+      }
+    ];
+
+    const konamiAudioPlayers = konamiTracks.map((track) => {
+      const audio = new Audio(track.src);
+      audio.preload = 'auto';
+      return audio;
+    });
+    let activeKonamiTrackIndex = 0;
+
+    function stopAllKonamiAudio() {
+      konamiAudioPlayers.forEach((audio) => {
+        audio.pause();
+        audio.currentTime = 0;
+      });
+    }
+
+    function playKonamiTrack(index) {
+      const safeIndex = (index >= 0 && index < konamiTracks.length) ? index : 0;
+      activeKonamiTrackIndex = safeIndex;
+
+      stopAllKonamiAudio();
+      const chosenAudio = konamiAudioPlayers[safeIndex];
+      chosenAudio.play().catch(() => {});
+
+      const toast = document.getElementById('launchToast');
+      const label = toast ? toast.querySelector('p.text-xs') : null;
+      const title = document.getElementById('toastVersionName');
+      if (label && title && toast) {
+        label.textContent = 'Easter Egg Unlocked!';
+        title.textContent = `Playing ${konamiTracks[safeIndex].title}`;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+      }
+
+      const picker = document.getElementById('konamiSongPicker');
+      if (picker) {
+        picker.querySelectorAll('[data-konami-track]').forEach((btn) => {
+          const isSelected = Number(btn.dataset.konamiTrack) === safeIndex;
+          btn.classList.toggle('bg-amber-400', isSelected);
+          btn.classList.toggle('text-slate-900', isSelected);
+          btn.classList.toggle('bg-slate-800', !isSelected);
+          btn.classList.toggle('text-slate-200', !isSelected);
+        });
+      }
+    }
+
+    function closeKonamiPicker() {
+      stopAllKonamiAudio();
+      const picker = document.getElementById('konamiSongPicker');
+      if (picker) {
+        picker.remove();
+      }
+      const toast = document.getElementById('launchToast');
+      if (toast) {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }
+    }
+
+    function openKonamiSongPicker() {
+      let picker = document.getElementById('konamiSongPicker');
+      if (!picker) {
+        picker = document.createElement('div');
+        picker.id = 'konamiSongPicker';
+        picker.className = 'fixed bottom-24 right-5 z-50 w-72 rounded-2xl bg-slate-900 text-white p-4 shadow-2xl border border-slate-700';
+        picker.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Konami Jukebox</p>
+              <p class="text-xs text-slate-300">Pick a track (no fighting):</p>
+            </div>
+            <button type="button" id="konamiCloseBtn" class="px-2 py-1 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+              Stop
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            ${konamiTracks.map((track, idx) => `
+              <button
+                type="button"
+                data-konami-track="${idx}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer truncate"
+                title="${track.title}"
+              >
+                ${track.label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        picker.querySelectorAll('[data-konami-track]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playKonamiTrack(Number(btn.dataset.konamiTrack));
+          });
+        });
+
+        picker.querySelector('#konamiCloseBtn').addEventListener('click', closeKonamiPicker);
+        document.body.appendChild(picker);
+      }
+
+      playKonamiTrack(activeKonamiTrackIndex);
+    }
+
+    function triggerKonamiEasterEgg() {
+      openKonamiSongPicker();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement && document.activeElement.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
+        return;
+      }
+
+      const expected = konamiSequence[konamiIndex];
+      const matches = e.code === expected || (expected === 'Enter' && e.key === 'Enter');
+
+      if (matches) {
+        konamiIndex += 1;
+        if (konamiIndex === konamiSequence.length) {
+          konamiIndex = 0;
+          triggerKonamiEasterEgg();
+        }
+      } else {
+        konamiIndex = (e.code === konamiSequence[0]) ? 1 : 0;
+      }
+    });
